@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư Viện Ảnh — Tà Đùng Wild Tour</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../src/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/thu-vien.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased" data-page="thu-vien">
+  <div class="min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+
+
+    <main class="flex-1">
+
+      <!-- Page Banner -->
+      <section class="relative bg-primary text-on-primary py-section overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnocAu36avDCvtIkgQA4sy47zPf96GHRblJi0gDU3yUFXhDLDePyLG_yAXKSy7Zsu136NmjvzpL5-wZLQu0lfJeWEuanZc_Ougv43YFwTk9frXMobSErsxOms_VbUQ7esRWviF228TUPW-6MYLtNNP_BwX8frPW3ZUsnwFcwRQmv2MnhsA1u6MX_vnv7X3VAEvh1piAJvMT4CLx0LLrp5wWiHK1y5GMquxU7FpgYXIjwZDVeyyJDuiom8_NwgFbw" alt="Bình minh vàng trên mặt hồ Tà Đùng" class="absolute inset-0 w-full h-full object-cover opacity-30">
+        <div class="relative z-10 max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md text-sun-gold uppercase tracking-wider">Khoảnh khắc thực tế</span>
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+            Thư Viện Khoảnh Khắc Rừng &amp; Nắng
+          </h1>
+          <p class="text-body-lg text-on-primary-container max-w-2xl text-pretty">
+            Khung hình thực tế từ bình minh lòng hồ đến đêm lửa trại. Nhấp vào ảnh để xem phóng to.
+          </p>
+        </div>
+      </section>
+
+      <!-- Category Filter & Masonry Grid -->
+      <section class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+        <!-- Category Filter Bar -->
+        <div role="tablist" aria-label="Bộ lọc thư viện ảnh" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-filter="all" class="gallery-filter-btn px-gutter-lg py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md cursor-pointer transition-colors">
+            Tất cả hình ảnh
+          </button>
+          <button type="button" data-filter="lake" class="gallery-filter-btn px-gutter-lg py-2.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary font-label text-label-md cursor-pointer transition-colors">
+            Cảnh quan lòng hồ
+          </button>
+          <button type="button" data-filter="camp" class="gallery-filter-btn px-gutter-lg py-2.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary font-label text-label-md cursor-pointer transition-colors">
+            Cắm trại &amp; Nơi ở
+          </button>
+          <button type="button" data-filter="activity" class="gallery-filter-btn px-gutter-lg py-2.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary font-label text-label-md cursor-pointer transition-colors">
+            Hoạt động vui chơi
+          </button>
+          <button type="button" data-filter="culture" class="gallery-filter-btn px-gutter-lg py-2.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary font-label text-label-md cursor-pointer transition-colors">
+            Văn hóa bản địa
+          </button>
+        </div>
+
+        <!-- Masonry Grid -->
+        <div class="columns-1 sm:columns-2 lg:columns-3 gap-gutter-lg space-y-gutter-lg">
+
+          <figure data-category="lake" data-caption="Toàn cảnh 47 hòn đảo xanh trên lòng hồ Tà Đùng trong nắng sớm" class="gallery-item break-inside-avoid rounded-xl overflow-hidden border border-outline-variant bg-surface-container cursor-pointer group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEzM-E-uQE91l-zI_hoQx1KsJrjTExDVpN9Nyey7UpC7j0pSXo5ybOfFJjGTf0L3vqVKLghpGxzK9xchTR00aKCO1Nh3gg0h8BB853KiruCouCwf1mQ7OFqu0K-7NPX9wWkawlpMi4E1tKAKs9TFNkF_qtb3FD_tAAwbTEBm87b11wpXSIFyGmpOnuBGaYa6f5EZYG76gZ0KJrqenusTZw4ClutI8m2XYNwLyFDg_g4fzVjQwJyZNchBi35XY" alt="Toàn cảnh 47 hòn đảo xanh trên lòng hồ Tà Đùng" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-primary">Toàn cảnh 47 đảo xanh</span>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">zoom_in</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="lake" data-caption="Bình minh vàng rực phản chiếu trên mặt hồ tĩnh lặng" class="gallery-item break-inside-avoid rounded-xl overflow-hidden border border-outline-variant bg-surface-container cursor-pointer group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnocAu36avDCvtIkgQA4sy47zPf96GHRblJi0gDU3yUFXhDLDePyLG_yAXKSy7Zsu136NmjvzpL5-wZLQu0lfJeWEuanZc_Ougv43YFwTk9frXMobSErsxOms_VbUQ7esRWviF228TUPW-6MYLtNNP_BwX8frPW3ZUsnwFcwRQmv2MnhsA1u6MX_vnv7X3VAEvh1piAJvMT4CLx0LLrp5wWiHK1y5GMquxU7FpgYXIjwZDVeyyJDuiom8_NwgFbw" alt="Bình minh vàng trên mặt hồ Tà Đùng" class="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-primary">Bình minh vàng mặt hồ</span>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">zoom_in</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="camp" data-caption="Lều Glamping gỗ lên đèn ấm áp giữa rừng thông lúc chạng vạng" class="gallery-item break-inside-avoid rounded-xl overflow-hidden border border-outline-variant bg-surface-container cursor-pointer group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2hOEqCm2bd61RZAr051yHqXpabIYNkvrWHF3mlf2gOCYJWUAYMM2mU9mrO4nZbD65JcFcLOXbZ5Vql7S4JFkjT8-1h0iq51tBiHsF3IR94ubk7UhaWe94IUgSVKA4F_svyAHHDFqmyO7rXiQvD14HgDUYm89yDFGH3GD4RKpyq538LKxFTFfuP7EVssMY_qKZfJJSlyoImFrdYnVfNv3aCC_DBv1uyGg0ByUsDy72OlygCXN0d6U_Ay0" alt="Lều trại ban đêm giữa rừng thông" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-primary">Đêm lều gỗ rừng thông</span>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">zoom_in</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="activity" data-caption="Chèo SUP đón nắng mai giữa các ốc đảo xanh" class="gallery-item break-inside-avoid rounded-xl overflow-hidden border border-outline-variant bg-surface-container cursor-pointer group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqyAVWpRHRARQGfWkhDmAMH5OBqglYcuBC9kYC--fCk6E6mh1PGo_JI-k3V2dCJvSx3SAYc-YYi5m9dSoGmxQXTBwxGKaoZUGkskQNXsMljZzS-d7oRF8xhHQKHBZhK2Ewxi2sQEoMzJN_Arhv0x-4kab5ypGHQdck-guoQel8qSc6cLBbt-MS0Llw0peQvypWKvovzWkpreh2Q3unMQNuWSZCGLQbE4raFGPMqfYCkSF5YXmv70QQK5xt" alt="Chèo SUP trên lòng hồ Tà Đùng" class="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-primary">Chèo SUP buổi sớm</span>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">zoom_in</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="activity" data-caption="Lối mòn xuyên rừng thông mù sương lúc 6 giờ sáng" class="gallery-item break-inside-avoid rounded-xl overflow-hidden border border-outline-variant bg-surface-container cursor-pointer group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFa1X5D9Sdl_QLHGOt7NfaNEdtKze_aF0EaSyyAdtPBHZnYmOPPIxOyDlSDfSZiLGyNr7798uLIi-5dKCGjdUBJqrqAEfTU5nkRJmLjQQ1c99BWtV6Sj2ee3ajCGmU_gH9sZMEMJizPDhLWWl0NWNyXJ1O6MTrR3auOb3nTmRK6UQHXQUJGCINFzHXFSDm8cEGeaAP1jblf89jRX9wHv6K6JIFQCYvbYgsJ4Wu1WnZXxDSC6cUW9soj8ZxqXdR" alt="Đường mòn trekking xuyên rừng thông" class="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-primary">Lối mòn rừng thông sớm</span>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">zoom_in</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="camp" data-caption="Không gian bên trong lều gỗ nhìn thẳng ra lòng hồ" class="gallery-item break-inside-avoid rounded-xl overflow-hidden border border-outline-variant bg-surface-container cursor-pointer group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAI6I_UmpBqyQCYgw9F2JJF0Dt_JZ4Ba-z-5wVezGSEnxQDGEbA8pplOHPn9r4pncbVgCTZbdMA-qjF6uD9ZZYR7JvC8mGcmef6oERK6oQRObT-l-moB87mlwF8EhMo17jtaR09p2tMK0K_6dsj4WthesRmBI5WsPEBMn80M2hnZMBDZlk3XC_xybdR-1YZpcYrLwzJNgURg-Lf1us6gg3yY5fcdnMGGp-uF4A1ht6rCufwDQupUZeKBWKwgjeIl4U" alt="Bên trong lều Glamping view hồ" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-primary">Góc nghỉ ngơi view hồ</span>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">zoom_in</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="culture" data-caption="Nghệ nhân M&#39;Nông trình diễn cồng chiêng bên ánh lửa trại" class="gallery-item break-inside-avoid rounded-xl overflow-hidden border border-outline-variant bg-surface-container cursor-pointer group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNSyp_YzIiQupkFB-5ZkfNAbs6FFUyqGWgxkfQjw5Q8_DbsqragHi9SNhasIJUsL2wuXqHpOpJpe4MbKHiE7VRCS6Z9d1fQ3SVL6F0o-P2l22VoAjoistGb3m8w-FgbtrjIAR_1hCVjYMHtoe1fjvOCs_SEMHfaunrY0fXCBzul3cNpMpUG_miYiJXegSOAwwJ1pU7VD2HCGAkPiwrzd8wqAPe2ZFIayVVWGXxUvfjaMi3lkzBWLHVpyxa3yAF" alt="Không gian văn hóa cồng chiêng M&#39;Nông" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-primary">Cồng chiêng bên bếp lửa</span>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">zoom_in</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="camp" data-caption="Nụ cười rạng rỡ của du khách bên lửa trại buổi tối" class="gallery-item break-inside-avoid rounded-xl overflow-hidden border border-outline-variant bg-surface-container cursor-pointer group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtiq2O7FsPyVM7-wwhv2ZfZa2FQF0vOnUNNPZOARbRF29nsvXpZafHJ7iKCPUrDSTfxNQ0tnob8cP29MtZ7wM4xbqwjnPACZLysCGNLm8DVGyKnvZPo4mnawTN-Dxy7FY2_yqHZtuLAIc7ZyMeOkuXb11Z_MIkr1K6Vepn8ZCyMXsOlMuAIVbOyuyFuwqCVNSldtjDzk-v9uKCVFcEDewGcku60LILzIjYrU0ILHB_6b6amGNYszGe74H5bdQxmc4T" alt="Nụ cười du khách bên lửa trại" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-primary">Nụ cười bên lửa trại</span>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">zoom_in</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="activity" data-caption="Biển mây bồng bềnh từ đỉnh đồi săn mây Tà Đùng" class="gallery-item break-inside-avoid rounded-xl overflow-hidden border border-outline-variant bg-surface-container cursor-pointer group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADyRBLC_4pk5cdI4zg5mWSEv-nHLqx8YqKw9o4TEVWIh6M7YkWBzWfBSxK6MdyB_G0PWKdIVA7r-JxUv9qTt0y8ROULgsZ_xzSg-ZdgbWpwWSHroiUheL2Wk_9gCuneyYtdoac0AZH2qafNCphbUNWrlEwXerdR30noe2SL4JGl4cd3BcOzl73W44AZIQdDBJ4EUq6XEaqsYNfFqpLQYxd_a6fmUCxtqQmkmdHOcCHjZF0sCydyTNtenF5qw" alt="Săn mây đỉnh đồi Tà Đùng" class="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-primary">Săn mây trên đỉnh đồi</span>
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">zoom_in</span>
+            </figcaption>
+          </figure>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" class="hidden fixed inset-0 z-50 bg-primary/95 p-gutter-lg flex items-center justify-center">
+      <div class="max-w-4xl w-full flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between text-on-primary">
+          <p id="lightbox-caption" class="font-headline text-title-lg text-sun-gold"></p>
+          <button type="button" id="lightbox-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Đóng cửa sổ" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-primary hover:bg-sun-gold cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <img id="lightbox-img" src alt class="w-full max-h-[768px] object-contain rounded-xl border border-sun-gold" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+      </div>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="../src/layout.js"></script>
+  <script src="../src/thu-vien.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* Styles specific to Liên Hệ & Góp Ý (lien-he.html) */
+#feedback-success:not(.hidden) {
+  animation: fadeInMessage 200ms ease-out;
+}
+
+@keyframes fadeInMessage {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,4 @@
+/* Styles specific to Trang Chủ (index.html) */
+.hero-banner-img {
+  will-change: transform;
+}

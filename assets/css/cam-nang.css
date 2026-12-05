@@ -1,0 +1,4 @@
+/* Styles specific to Cẩm Nang Du Lịch (cam-nang.html) */
+.guide-card {
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}

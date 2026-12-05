@@ -1,0 +1,53 @@
+:root {
+  --color-primary: #1B4332;
+  --color-on-primary: #FAF8F2;
+  --color-primary-container: #274E3D;
+  --color-on-primary-container: #F4FFF6;
+  --color-secondary: #2D6A4F;
+  --color-on-secondary: #FAF8F2;
+  --color-secondary-container: #BEFFDC;
+  --color-on-secondary-container: #002114;
+  --color-accent: #F4A261;
+  --color-on-accent: #1B4332;
+  --color-sun-gold: #E9C46A;
+  --color-on-sun-gold: #1B4332;
+  --color-sun-tint: #FFEFD1;
+  --color-on-sun-tint: #251A00;
+  --color-surface: #FAF8F2;
+  --color-on-surface: #1B1C19;
+  --color-surface-container: #F3EFE6;
+  --color-surface-container-high: #E6E2D9;
+  --color-on-surface-variant: #474743;
+  --color-forest-tint: #EBF3EC;
+  --color-outline: #C8C6C1;
+  --color-outline-variant: #E4E2DD;
+  --color-success: #2D6A4F;
+  --color-on-success: #FAF8F2;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.nav-link.is-active {
+  color: var(--color-sun-gold);
+  border-bottom: 2px solid var(--color-sun-gold);
+}
+
+.mobile-nav-link.is-active {
+  color: var(--color-sun-gold);
+}

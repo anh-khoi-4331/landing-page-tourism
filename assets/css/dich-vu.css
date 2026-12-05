@@ -1,0 +1,15 @@
+/* Styles specific to Dịch Vụ & Đặt Tour (dich-vu.html) */
+.tour-tab-panel {
+  animation: fadeInPanel 200ms ease-out;
+}
+
+@keyframes fadeInPanel {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
