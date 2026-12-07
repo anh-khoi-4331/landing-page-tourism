@@ -417,7 +417,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         bookingSuccess.classList.remove('hidden');
         if (bookingSuccessText) {
           bookingSuccessText.textContent = res.syncedToSheet
-            ? `Đã lưu đơn ${customerCode} thành công vào tab "Đơn hàng Website"! Tổng tiền: ${formatVnd(totalAmount)}.`
+            ? `Đã lưu đơn ${customerCode} thành công ! Tổng tiền: ${formatVnd(totalAmount)}.`
             : `Đã ghi nhận đơn ${customerCode} (${formatVnd(totalAmount)}). Để tự động ghi vào Google Sheet "Đơn hàng Website", hãy dán URL Apps Script vào ORDER_WEBAPP_URL trong src/sheets-api.js.`;
         }
         bookingForm.reset();
