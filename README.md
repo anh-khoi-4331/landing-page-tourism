@@ -1,6 +1,6 @@
-# Tà Đùng Wild Tour — Website Du Lịch Sinh Thái
+# TAKBEARTRAVEL — Website Du Lịch Sinh Thái
 
-Website tĩnh giới thiệu điểm đến, dịch vụ đặt tour, cẩm nang du lịch, thư viện ảnh và kênh liên hệ của **Tà Đùng Wild Tour**.
+Website tĩnh giới thiệu điểm đến, dịch vụ đặt tour, cẩm nang du lịch, thư viện ảnh và kênh liên hệ của **TAKBEARTRAVEL**.
 
 ## Truy cập trực tuyến (GitHub Pages)
 
@@ -63,3 +63,16 @@ git push -u origin main
 ```
 
 Sau khi push, vào **Settings → Pages** trên GitHub, chọn **Source:** `Deploy from a branch`, **Branch:** `main` / `/ (root)` và bấm **Save** để xuất bản tại `https://anh-khoi-4331.github.io/landing-page-tourism/`.
+
+---
+
+## Bật tính năng ghi đơn hàng trực tiếp vào Google Sheet (`Đơn hàng Website`)
+
+- Sheet nội dung (lịch trình, bảng giá, địa danh, điểm đến, lưu ý) được cấu hình **chỉ đọc (read-only)**.
+- Sheet đơn hàng chỉ đọc/ghi duy nhất tab **`Đơn hàng Website`** (`gid=0`), **không** đọc hoặc ghi tab Admin **`Tổng quan`**.
+- Để form Đặt Tour & Thanh Toán trên `templates/dich-vu.html` tự động ghi dòng mới vào tab `Đơn hàng Website`:
+  1. Mở Google Sheet đơn hàng → **Tiện ích mở rộng (Extensions) → Apps Script**.
+  2. Dán nội dung file [src/google-apps-script-orders.gs](src/google-apps-script-orders.gs) vào `Code.gs`.
+  3. Chọn **Deploy → New deployment → Web app** (`Execute as: Me`, `Who has access: Anyone`).
+  4. Dán URL Web App nhận được vào `ORDER_WEBAPP_URL` trong [src/sheets-api.js](src/sheets-api.js), sau đó commit và push lại.
+

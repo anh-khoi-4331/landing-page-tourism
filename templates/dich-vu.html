@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dịch Vụ &amp; Đặt Tour — Tà Đùng Wild Tour</title>
+  <title>Dịch Vụ &amp; Đặt Tour — TAKBEARTRAVEL</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../src/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
@@ -143,17 +143,19 @@
             </div>
           </div>
 
-          <!-- Right: Dark Forest Green Booking Form -->
-          <div class="lg:col-span-6 bg-primary text-on-primary rounded-2xl p-gutter-xl border border-primary-container">
-            <h3 class="font-headline text-headline-lg text-sun-gold mb-2">Đặt Tour Trực Tuyến</h3>
-            <p class="text-body-sm text-on-primary-container mb-gutter-lg">
-              Điền thông tin dưới đây, điều hành viên sẽ liên hệ xác nhận lịch trình và báo giá theo số lượng khách.
-            </p>
+          <!-- Right: Dark Forest Green Booking & Payment Form -->
+          <div class="lg:col-span-6 bg-primary text-on-primary rounded-2xl p-gutter-xl border border-primary-container flex flex-col gap-gutter-lg">
+            <div>
+              <h3 class="font-headline text-headline-lg text-sun-gold mb-2">Đặt Tour &amp; Thanh Toán Trực Tuyến</h3>
+              <p class="text-body-sm text-on-primary-container">
+                Thông tin đơn hàng được đồng bộ trực tiếp vào bảng <strong>Đơn hàng Website</strong> của TAKBEARTRAVEL.
+              </p>
+            </div>
 
             <form id="booking-form" class="flex flex-col gap-gutter-md">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <label class="flex flex-col gap-gutter-xs">
-                  <span class="text-label-md text-on-primary">Họ và tên *</span>
+                  <span class="text-label-md text-on-primary">Tên khách hàng *</span>
                   <input type="text" name="fullName" required placeholder="Nguyễn Minh Anh" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
                 </label>
 
@@ -163,44 +165,97 @@
                 </label>
               </div>
 
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="text-label-md text-on-primary">Email nhận xác nhận *</span>
+                  <input type="email" name="email" required placeholder="minhanh@gmail.com" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="text-label-md text-on-primary">Địa chỉ / Điểm đón khách *</span>
+                  <input type="text" name="address" required placeholder="Quận 1, TP.HCM" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                </label>
+              </div>
+
               <label class="flex flex-col gap-gutter-xs">
                 <span class="text-label-md text-on-primary">Chọn gói tour *</span>
                 <select id="booking-tour-select" name="tourPackage" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
-                  <option>Tour 2 Ngày 1 Đêm TP.HCM – Tà Đùng</option>
-                  <option>Tour Khám Phá 3 Ngày 2 Đêm TP.HCM – Tà Đùng</option>
-                  <option>Tour Riêng Theo Nhóm Gia Đình / Công Ty</option>
+                  <option value="Tour Khám Phá 3N2Đ TP.HCM – Tà Đùng" data-price="3878914">Tour Khám Phá 3N2Đ TP.HCM – Tà Đùng (3.878.914 đ/khách)</option>
+                  <option value="Tour 2N1Đ TP.HCM – Tà Đùng" data-price="2450000">Tour 2N1Đ TP.HCM – Tà Đùng (2.450.000 đ/khách)</option>
                 </select>
               </label>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
                 <label class="flex flex-col gap-gutter-xs">
-                  <span class="text-label-md text-on-primary">Ngày khởi hành dự kiến *</span>
+                  <span class="text-label-md text-on-primary">Ngày khởi hành *</span>
                   <input type="date" name="departureDate" required class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
                 </label>
 
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="text-label-md text-on-primary">Số lượng khách *</span>
-                  <input type="number" name="guests" min="1" max="30" value="12" required class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md tabular-nums">
+                  <input type="number" id="booking-qty" name="guests" min="1" max="30" value="2" required class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md tabular-nums">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="text-label-md text-on-primary">Thanh toán *</span>
+                  <select id="booking-payment-method" name="paymentMethod" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                    <option value="Chuyển khoản ngân hàng">Chuyển khoản ngân hàng</option>
+                    <option value="Ví MoMo">Ví MoMo</option>
+                    <option value="Tiền mặt khi đón đoàn">Tiền mặt khi đón đoàn</option>
+                  </select>
                 </label>
               </div>
 
-              <label class="flex flex-col gap-gutter-xs">
-                <span class="text-label-md text-on-primary">Yêu cầu riêng (ăn chay, điểm đón TP.HCM, lều đôi...)</span>
-                <textarea name="notes" rows="3" placeholder="Ví dụ: Nhóm 12 khách đi từ TP.HCM, có 1 bạn ăn chay." class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md"></textarea>
+              <!-- Live Price & Payment Box -->
+              <div class="rounded-xl bg-primary-container border border-secondary p-gutter-md flex flex-col gap-2">
+                <div class="flex items-center justify-between text-body-sm text-on-primary-container">
+                  <span>Đơn giá / khách:</span>
+                  <span id="booking-unit-price" class="font-mono text-on-primary tabular-nums">3.878.914 đ</span>
+                </div>
+                <div class="flex items-center justify-between text-title-md text-sun-gold border-t border-secondary/60 pt-2">
+                  <span>Tổng thành tiền tạm tính:</span>
+                  <span id="booking-total-amount" class="font-mono text-title-lg tabular-nums">7.757.828 đ</span>
+                </div>
+                <div id="bank-transfer-info" class="mt-1 pt-2 border-t border-secondary/60 text-body-sm text-on-primary-container">
+                  <p class="font-label text-sun-gold">Thông tin chuyển khoản TAKBEARTRAVEL:</p>
+                  <p>Nội dung CK: <strong id="transfer-note-preview" class="font-mono text-on-primary">TAKBEAR + SĐT</strong></p>
+                </div>
+              </div>
+
+              <label class="inline-flex items-center gap-gutter-sm text-body-sm text-on-primary-container cursor-pointer">
+                <input type="checkbox" id="booking-paid-checkbox" name="alreadyPaid" class="rounded border-outline text-accent focus:ring-sun-gold">
+                <span>Tôi đã hoàn tất chuyển khoản thanh toán trước</span>
               </label>
 
-              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors duration-state-change cursor-pointer">
-                <span data-design-text-token="label-lg">Xác Nhận Đặt Tour</span>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-md text-on-primary">Ghi chú thêm (ăn chay, đón điểm riêng, lều đôi...)</span>
+                <textarea name="notes" rows="2" placeholder="Ví dụ: Có 1 khách ăn chay trường." class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md"></textarea>
+              </label>
+
+              <button type="submit" id="booking-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg">Xác Nhận Đặt Tour &amp; Lưu Đơn</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
               </button>
 
               <div id="booking-success" role="status" aria-live="polite" class="hidden p-gutter-md rounded-md bg-secondary text-on-secondary text-body-sm">
-                <div class="flex items-center gap-gutter-sm">
+                <div class="flex items-start gap-gutter-sm">
                   <span class="material-symbols-outlined text-sun-gold shrink-0" aria-hidden="true">verified</span>
-                  <span>Đã ghi nhận yêu cầu đặt tour của bạn! Chúng tôi sẽ liên hệ qua số điện thoại trong ít phút.</span>
+                  <span id="booking-success-text">Đã ghi nhận yêu cầu đặt tour của bạn!</span>
                 </div>
               </div>
             </form>
+
+            <!-- Order Lookup (Read from Đơn hàng Website tab gid=0 only) -->
+            <div class="pt-gutter-md border-t border-secondary/70 flex flex-col gap-gutter-sm">
+              <h4 class="font-headline text-title-md text-sun-gold">Tra Cứu Đơn Hàng Đã Đặt</h4>
+              <form id="order-lookup-form" class="flex flex-wrap gap-2">
+                <input type="text" id="order-lookup-input" required placeholder="Nhập SĐT hoặc Mã khách hàng (VD: 0908...)" class="flex-1 min-w-[200px] px-gutter-md py-2 rounded-md bg-surface text-on-surface border border-outline text-body-sm">
+                <button type="submit" class="px-gutter-md py-2 rounded-md bg-sun-gold text-on-sun-gold font-label text-label-md hover:bg-accent transition-colors cursor-pointer">
+                  Tra cứu
+                </button>
+              </form>
+              <div id="order-lookup-result" class="text-body-sm text-on-primary-container"></div>
+            </div>
           </div>
 
         </div>

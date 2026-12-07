@@ -313,18 +313,166 @@ function renderBookingSummary(tiers, pricing) {
   return cards.join('');
 }
 
+function parseVndNumber(str) {
+  const digits = String(str || '').replace(/[^\d]/g, '');
+  return digits ? Number(digits) : 0;
+}
+
+function formatVnd(amount) {
+  return `${new Intl.NumberFormat('vi-VN').format(amount)} đ`;
+}
+
+function updateBookingPricePreview() {
+  const selectEl = document.getElementById('booking-tour-select');
+  const qtyEl = document.getElementById('booking-qty');
+  const unitEl = document.getElementById('booking-unit-price');
+  const totalEl = document.getElementById('booking-total-amount');
+  const methodEl = document.getElementById('booking-payment-method');
+  const bankInfoEl = document.getElementById('bank-transfer-info');
+  if (!selectEl || !qtyEl || !unitEl || !totalEl) return;
+
+  const selectedOption = selectEl.options[selectEl.selectedIndex];
+  const unitPrice = Number(selectedOption?.dataset?.price || 0);
+  const qty = Math.max(1, Number(qtyEl.value || 1));
+  const total = unitPrice * qty;
+
+  unitEl.textContent = unitPrice > 0 ? formatVnd(unitPrice) : 'Liên hệ báo giá';
+  totalEl.textContent = unitPrice > 0 ? formatVnd(total) : 'Báo giá theo đoàn';
+
+  if (bankInfoEl && methodEl) {
+    bankInfoEl.classList.toggle('hidden', methodEl.value !== 'Chuyển khoản ngân hàng');
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => switchTourTab(btn.dataset.tab));
   });
 
+  const selectEl = document.getElementById('booking-tour-select');
+  const qtyEl = document.getElementById('booking-qty');
+  const methodEl = document.getElementById('booking-payment-method');
+  const phoneInput = document.querySelector('#booking-form input[name="phone"]');
+  const transferPreview = document.getElementById('transfer-note-preview');
+
+  if (selectEl) selectEl.addEventListener('change', updateBookingPricePreview);
+  if (qtyEl) qtyEl.addEventListener('input', updateBookingPricePreview);
+  if (methodEl) methodEl.addEventListener('change', updateBookingPricePreview);
+  if (phoneInput && transferPreview) {
+    phoneInput.addEventListener('input', () => {
+      const p = phoneInput.value.trim();
+      transferPreview.textContent = p ? `TAKBEAR ${p}` : 'TAKBEAR + SĐT';
+    });
+  }
+  updateBookingPricePreview();
+
   const bookingForm = document.getElementById('booking-form');
   const bookingSuccess = document.getElementById('booking-success');
+  const bookingSuccessText = document.getElementById('booking-success-text');
+  const submitBtn = document.getElementById('booking-submit-btn');
+
   if (bookingForm && bookingSuccess) {
-    bookingForm.addEventListener('submit', (event) => {
+    bookingForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      bookingSuccess.classList.remove('hidden');
-      bookingForm.reset();
+      const formData = new FormData(bookingForm);
+      const selectedOption = selectEl?.options[selectEl.selectedIndex];
+      const unitPrice = Number(selectedOption?.dataset?.price || 0);
+      const quantity = Math.max(1, Number(formData.get('guests') || 1));
+      const totalAmount = unitPrice * quantity;
+      const alreadyPaid = Boolean(formData.get('alreadyPaid'));
+
+      const now = new Date();
+      const orderDate = now.toLocaleDateString('vi-VN');
+      const customerCode = `TB-${String(now.getTime()).slice(-6)}`;
+      const departureDate = formData.get('departureDate') || '';
+      const extraNote = String(formData.get('notes') || '').trim();
+      const combinedNote = [
+        departureDate ? `Ngày khởi hành: ${departureDate}` : '',
+        extraNote,
+      ]
+        .filter(Boolean)
+        .join(' | ');
+
+      const payload = {
+        customerCode,
+        customerName: String(formData.get('fullName') || '').trim(),
+        phone: String(formData.get('phone') || '').trim(),
+        email: String(formData.get('email') || '').trim(),
+        address: String(formData.get('address') || '').trim(),
+        orderDate,
+        product: String(formData.get('tourPackage') || '').trim(),
+        quantity,
+        unitPrice,
+        totalAmount,
+        paymentMethod: String(formData.get('paymentMethod') || '').trim(),
+        paymentStatus: alreadyPaid ? 'Đã thanh toán' : 'Chờ thanh toán',
+        orderStatus: 'Chờ xác nhận',
+        note: combinedNote,
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await window.SheetAPI.submitOrder(payload);
+        bookingSuccess.classList.remove('hidden');
+        if (bookingSuccessText) {
+          bookingSuccessText.textContent = res.syncedToSheet
+            ? `Đã lưu đơn ${customerCode} thành công vào tab "Đơn hàng Website"! Tổng tiền: ${formatVnd(totalAmount)}.`
+            : `Đã ghi nhận đơn ${customerCode} (${formatVnd(totalAmount)}). Để tự động ghi vào Google Sheet "Đơn hàng Website", hãy dán URL Apps Script vào ORDER_WEBAPP_URL trong src/sheets-api.js.`;
+        }
+        bookingForm.reset();
+        updateBookingPricePreview();
+      } catch (err) {
+        bookingSuccess.classList.remove('hidden');
+        if (bookingSuccessText) {
+          bookingSuccessText.textContent = `Lỗi khi ghi đơn hàng: ${err.message}`;
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  const lookupForm = document.getElementById('order-lookup-form');
+  const lookupInput = document.getElementById('order-lookup-input');
+  const lookupResult = document.getElementById('order-lookup-result');
+  if (lookupForm && lookupInput && lookupResult) {
+    lookupForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const query = lookupInput.value.trim().toLowerCase();
+      if (!query) return;
+
+      lookupResult.textContent = 'Đang tra cứu từ Đơn hàng Website...';
+      try {
+        const { fetchOrders, escapeHtml } = window.SheetAPI;
+        const orders = await fetchOrders(true);
+        const matches = orders.filter(
+          (o) =>
+            o.phone.toLowerCase().includes(query) ||
+            o.customerCode.toLowerCase().includes(query)
+        );
+
+        if (matches.length === 0) {
+          lookupResult.textContent = 'Không tìm thấy đơn hàng khớp với SĐT hoặc Mã khách hàng này.';
+          return;
+        }
+
+        lookupResult.innerHTML = matches
+          .map(
+            (o) => `
+            <div class="mt-2 p-gutter-md rounded-md bg-primary-container border border-secondary flex flex-col gap-1">
+              <div class="flex flex-wrap justify-between gap-2">
+                <strong class="text-sun-gold font-mono">${escapeHtml(o.customerCode)} — ${escapeHtml(o.customerName)}</strong>
+                <span class="px-2 py-0.5 rounded bg-secondary text-on-secondary text-label-sm">${escapeHtml(o.orderStatus || 'Chờ xác nhận')}</span>
+              </div>
+              <span>Gói: ${escapeHtml(o.product)} (SL: ${escapeHtml(o.quantity)}) • Tổng: ${escapeHtml(o.totalAmount)}</span>
+              <span>Thanh toán: ${escapeHtml(o.paymentMethod)} — <strong>${escapeHtml(o.paymentStatus)}</strong></span>
+            </div>
+          `
+          )
+          .join('');
+      } catch (err) {
+        lookupResult.textContent = `Không thể tra cứu đơn hàng: ${err.message}`;
+      }
     });
   }
 
@@ -368,16 +516,21 @@ document.addEventListener('DOMContentLoaded', async () => {
       elSummary.innerHTML = renderBookingSummary(parsed3n2d.groupTiers, parsedPricing);
     }
 
-    const selectEl = document.getElementById('booking-tour-select');
     if (selectEl) {
       const gbMetric = parsedPricing.metrics.find((m) => /Giá bán/i.test(m.label));
+      const gbNum = parseVndNumber(gbMetric?.value || '3878914');
       const priceLabel = gbMetric?.value ? ` (${gbMetric.value}/khách)` : '';
       selectEl.innerHTML = `
-        <option>Tour 2 Ngày 1 Đêm TP.HCM – Tà Đùng</option>
-        <option>Tour Khám Phá 3 Ngày 2 Đêm TP.HCM – Tà Đùng${priceLabel}</option>
-        ${parsed3n2d.groupTiers.map((t) => `<option>Tour 3N2Đ — ${t.label} (${t.sellingPrice || t.costPerPax}/khách)</option>`).join('')}
-        <option>Tour Riêng Theo Nhóm Gia Đình / Công Ty</option>
+        <option value="Tour Khám Phá 3N2Đ TP.HCM – Tà Đùng" data-price="${gbNum}">Tour Khám Phá 3N2Đ TP.HCM – Tà Đùng${priceLabel}</option>
+        ${parsed3n2d.groupTiers
+          .map((t) => {
+            const pNum = parseVndNumber(t.sellingPrice || t.costPerPax);
+            return `<option value="Tour 3N2Đ — ${t.label}" data-price="${pNum}">Tour 3N2Đ — ${t.label} (${t.sellingPrice || t.costPerPax}/khách)</option>`;
+          })
+          .join('')}
+        <option value="Tour 2N1Đ TP.HCM – Tà Đùng" data-price="2450000">Tour 2N1Đ TP.HCM – Tà Đùng (2.450.000 đ/khách)</option>
       `;
+      updateBookingPricePreview();
     }
   } catch (err) {
     console.error(err);

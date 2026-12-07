@@ -1,4 +1,5 @@
 (function () {
+  // Sheet 1: Nội dung website (CHỈ ĐỌC / READ-ONLY)
   const SHEET_ID = '1PErbDs06Ix8IfUicKBRkcIVUFVK7AAjKcULbKUR8xyg';
   const GIDS = {
     tour2n1d: '0',
@@ -8,6 +9,13 @@
     destinations: '1070030473',
     notes: '1889701937',
   };
+
+  // Sheet 2: Đơn hàng Website (CHỈ đọc/ghi tab "Đơn hàng Website" gid=0; KHÔNG truy cập tab Admin "Tổng quan")
+  const ORDER_SHEET_ID = '1WqpYImFa3Ay_nZL_q6m4UnwwdKYmKH_rjgZ2xuhMoew';
+  const ORDER_WEBSITE_GID = '0';
+
+  // Dán URL Web App từ Google Apps Script (file src/google-apps-script-orders.gs) để bật ghi trực tiếp vào tab "Đơn hàng Website"
+  const ORDER_WEBAPP_URL = '';
 
   const cache = new Map();
 
@@ -23,11 +31,11 @@
     return payload.table;
   }
 
-  function fetchViaJsonp(gid) {
+  function fetchViaJsonp(sheetId, gid) {
     return new Promise((resolve, reject) => {
       const cbName = `__gvizCb_${gid}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       const script = document.createElement('script');
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${cbName}&gid=${encodeURIComponent(gid)}`;
+      const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json;responseHandler:${cbName}&gid=${encodeURIComponent(gid)}`;
 
       const cleanup = () => {
         delete window[cbName];
@@ -59,30 +67,91 @@
     });
   }
 
-  async function fetchTab(gid) {
-    if (cache.has(gid)) {
-      return cache.get(gid);
+  async function fetchSheetGid(sheetId, gid, { forceRefresh = false } = {}) {
+    const cacheKey = `${sheetId}:${gid}`;
+    if (!forceRefresh && cache.has(cacheKey)) {
+      return cache.get(cacheKey);
     }
 
     const promise = (async () => {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${encodeURIComponent(gid)}`;
+      const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&gid=${encodeURIComponent(gid)}`;
       try {
         const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
         return parseGvizText(text);
       } catch (_fetchErr) {
-        return fetchViaJsonp(gid);
+        return fetchViaJsonp(sheetId, gid);
       }
     })();
 
-    cache.set(gid, promise);
+    cache.set(cacheKey, promise);
     try {
       return await promise;
     } catch (err) {
-      cache.delete(gid);
+      cache.delete(cacheKey);
       throw err;
     }
+  }
+
+  function fetchTab(gid) {
+    return fetchSheetGid(SHEET_ID, gid);
+  }
+
+  async function fetchOrders(forceRefresh = false) {
+    const table = await fetchSheetGid(ORDER_SHEET_ID, ORDER_WEBSITE_GID, { forceRefresh });
+    const rows = extractRows(table);
+    return rows
+      .filter((r) => {
+        const colB = (r[1] || '').trim();
+        const colC = (r[2] || '').trim();
+        if (!colB && !colC) return false;
+        if (/^Mã khách hàng$/i.test(colB)) return false;
+        return true;
+      })
+      .map((r) => ({
+        customerCode: r[1] || '',
+        customerName: r[2] || '',
+        phone: r[3] || '',
+        email: r[4] || '',
+        address: r[5] || '',
+        orderDate: r[6] || '',
+        product: r[7] || '',
+        quantity: r[8] || '',
+        unitPrice: r[9] || '',
+        totalAmount: r[10] || '',
+        paymentMethod: r[11] || '',
+        paymentStatus: r[12] || '',
+        orderStatus: r[13] || '',
+        note: r[14] || '',
+      }));
+  }
+
+  async function submitOrder(orderPayload) {
+    if (!ORDER_WEBAPP_URL) {
+      return {
+        syncedToSheet: false,
+        reason: 'MISSING_WEBAPP_URL',
+      };
+    }
+
+    const response = await fetch(ORDER_WEBAPP_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8',
+      },
+      body: JSON.stringify(orderPayload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Không thể ghi đơn hàng (HTTP ${response.status}).`);
+    }
+
+    const result = await response.json();
+    if (!result.ok) {
+      throw new Error(result.error || 'Lỗi ghi dữ liệu vào tab Đơn hàng Website.');
+    }
+    return { syncedToSheet: true, result };
   }
 
   function getCellValue(cell) {
@@ -123,7 +192,12 @@
   window.SheetAPI = {
     SHEET_ID,
     GIDS,
+    ORDER_SHEET_ID,
+    ORDER_WEBSITE_GID,
+    ORDER_WEBAPP_URL,
     fetchTab,
+    fetchOrders,
+    submitOrder,
     extractRows,
     escapeHtml,
     formatNoteHtml,
