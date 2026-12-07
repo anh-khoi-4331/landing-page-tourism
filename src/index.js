@@ -50,6 +50,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       .join('');
   } catch (err) {
     console.error(err);
-    container.innerHTML = `<div class="col-span-full bg-surface-container border border-error rounded-xl p-gutter-lg text-error">Không thể tải dữ liệu trực tiếp từ Google Sheet.</div>`;
+    container.innerHTML = `<div class="col-span-full bg-surface-container border border-error rounded-xl p-gutter-lg text-error">Không thể tải dữ liệu. Vui lòng tải lại trang sau ít phút.</div>`;
   }
 });

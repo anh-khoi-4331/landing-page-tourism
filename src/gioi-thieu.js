@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderDestinations('all');
   } catch (err) {
     console.error(err);
-    const errBox = `<div class="bg-surface border border-error rounded-xl p-gutter-lg text-error">Không thể tải dữ liệu từ Google Sheet: ${err.message}</div>`;
+    const errBox = `<div class="bg-surface border border-error rounded-xl p-gutter-lg text-error">Không thể tải dữ liệu. Vui lòng tải lại trang sau ít phút.</div>`;
     const lEl = document.getElementById('landmarks-list');
     const dEl = document.getElementById('destinations-grid');
     if (lEl) lEl.innerHTML = errBox;

@@ -418,14 +418,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (bookingSuccessText) {
           bookingSuccessText.textContent = res.syncedToSheet
             ? `Đã lưu đơn ${customerCode} thành công ! Tổng tiền: ${formatVnd(totalAmount)}.`
-            : `Đã ghi nhận đơn ${customerCode} (${formatVnd(totalAmount)}). Để tự động ghi vào Google Sheet "Đơn hàng Website", hãy dán URL Apps Script vào ORDER_WEBAPP_URL trong src/sheets-api.js.`;
+            : 'Chưa gửi được đơn đặt tour trực tuyến. Vui lòng liên hệ TAKBEARTRAVEL để được giữ chỗ.';
         }
-        bookingForm.reset();
+        if (res.syncedToSheet) bookingForm.reset();
         updateBookingPricePreview();
       } catch (err) {
+        console.error(err);
         bookingSuccess.classList.remove('hidden');
         if (bookingSuccessText) {
-          bookingSuccessText.textContent = `Lỗi khi ghi đơn hàng: ${err.message}`;
+          bookingSuccessText.textContent = 'Chưa gửi được đơn đặt tour. Vui lòng thử lại hoặc liên hệ TAKBEARTRAVEL.';
         }
       } finally {
         if (submitBtn) submitBtn.disabled = false;
@@ -442,7 +443,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const query = lookupInput.value.trim().toLowerCase();
       if (!query) return;
 
-      lookupResult.textContent = 'Đang tra cứu từ Đơn hàng Website...';
+      lookupResult.textContent = 'Đang tra cứu đơn hàng...';
       try {
         const { fetchOrders, escapeHtml } = window.SheetAPI;
         const orders = await fetchOrders(true);
@@ -472,7 +473,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           )
           .join('');
       } catch (err) {
-        lookupResult.textContent = `Không thể tra cứu đơn hàng: ${err.message}`;
+        console.error(err);
+        lookupResult.textContent = 'Không thể tra cứu đơn hàng. Vui lòng thử lại sau.';
       }
     });
   }
@@ -535,7 +537,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   } catch (err) {
     console.error(err);
-    const errMsg = `<div class="bg-surface-container border border-error rounded-2xl p-gutter-xl text-error">Không thể tải dữ liệu trực tiếp từ Google Sheet: ${err.message}</div>`;
+    const errMsg = `<div class="bg-surface-container border border-error rounded-2xl p-gutter-xl text-error">Không thể tải dữ liệu. Vui lòng tải lại trang sau ít phút.</div>`;
     ['tour-2n1d-content', 'tour-3n2d-content', 'pricing-content', 'booking-pricing-summary'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = errMsg;

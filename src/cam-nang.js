@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.error(err);
     const grid = document.getElementById('notes-grid');
     if (grid) {
-      grid.innerHTML = `<div class="col-span-full bg-surface-container border border-error rounded-xl p-gutter-xl text-error">Không thể tải dữ liệu từ Google Sheet: ${err.message}</div>`;
+      grid.innerHTML = `<div class="col-span-full bg-surface-container border border-error rounded-xl p-gutter-xl text-error">Không thể tải dữ liệu. Vui lòng tải lại trang sau ít phút.</div>`;
     }
   }
 });
