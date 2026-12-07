@@ -8,6 +8,7 @@
     landmarks: '1952896370',
     destinations: '1070030473',
     notes: '1889701937',
+    images: '1611129515',
   };
 
   // Sheet 2: Đơn hàng Website (CHỈ đọc/ghi tab "Đơn hàng Website" gid=0; KHÔNG truy cập tab Admin "Tổng quan")
@@ -189,7 +190,31 @@
     return linked.replace(/\n/g, '<br>');
   }
 
+  // Link chia sẻ Drive là trang xem file, không dùng làm src được -> đổi sang URL ảnh.
+  function toImageUrl(link) {
+    const id = String(link || '').match(/drive\.google\.com\/(?:file\/d\/|(?:open|uc)\?(?:.*&)?id=)([\w-]+)/)?.[1];
+    if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
+    return /^https:\/\//.test(link) ? link : '';
+  }
+
+  // Gán src cho <img data-img="tên_file"> theo tab "THƯ MỤC ẢNH" (cột B: tên file, cột E: link).
+  async function applyImages(root = document) {
+    try {
+      const rows = extractRows(await fetchTab(GIDS.images));
+      const urls = new Map(rows.map((r) => [r[1], toImageUrl(r[4])]));
+      root.querySelectorAll('img[data-img]').forEach((img) => {
+        const url = urls.get(img.dataset.img);
+        if (url) img.src = url;
+      });
+    } catch (err) {
+      console.error('Không tải được danh sách ảnh:', err);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => applyImages());
+
   window.SheetAPI = {
+    applyImages,
     SHEET_ID,
     GIDS,
     ORDER_SHEET_ID,

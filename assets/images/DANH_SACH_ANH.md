@@ -1,6 +1,6 @@
-# Danh sách 14 ảnh cần đặt vào `assets/images/`
+# Danh sách 14 ảnh của website
 
-Đặt đủ **14 file ảnh** (đúng tên và đuôi `.jpg`, phân biệt chữ hoa/thường khi chạy trên GitHub Pages) vào thư mục `assets/images/`:
+Ảnh không lưu trong repo. Website đọc link từ tab **THƯ MỤC ẢNH** của Google Sheet nội dung: cột B là tên file (khớp đúng bảng dưới), cột E là link Google Drive. Mỗi file Drive phải chia sẻ **Bất kỳ ai có đường liên kết → Người xem**. Đổi ảnh chỉ cần sửa link trên sheet.
 
 | STT | Tên file cần lưu | Nội dung ảnh | Trang sử dụng |
 | --- | --- | --- | --- |
@@ -18,6 +18,3 @@
 | 12 | `dest_lieng_nung.jpg` | Thác Liêng Nung hùng vĩ giữa rừng xanh | `src/gioi-thieu.js` |
 | 13 | `guide_wild_orchid.jpg` | Phong lan rừng quý hiếm tại Vườn Quốc gia Tà Đùng | `cam-nang.html` |
 | 14 | `food_local_cuisine.jpg` | Mâm cơm / thực đơn đặc sản núi rừng Tây Nguyên | `dich-vu.html`, `cam-nang.html` |
-
-> [!NOTE]
-> - Sau khi chép đủ 14 ảnh vào `assets/images/`, kiểm tra `.gitignore` để chắc chắn không chặn `assets/images/*.jpg`, rồi chạy `git add assets/images && git commit -m "assets: add website images" && git push` để hiển thị trên GitHub Pages.

@@ -1,27 +1,27 @@
 const LANDMARK_IMAGES = [
-  '../assets/images/hero_tadung_aerial.jpg',
-  '../assets/images/gallery_sunrise_lake.jpg',
-  '../assets/images/dest_lieng_nung.jpg',
-  '../assets/images/about_primeval_forest.jpg',
-  '../assets/images/about_mnong_culture.jpg',
+  'hero_tadung_aerial.jpg',
+  'gallery_sunrise_lake.jpg',
+  'dest_lieng_nung.jpg',
+  'about_primeval_forest.jpg',
+  'about_mnong_culture.jpg',
 ];
 
 const DEST_IMAGE_RULES = [
-  [/Hồ Tà Đùng/i, '../assets/images/hero_tadung_aerial.jpg'],
-  [/Khu du lịch Tà Đùng|Cầu kính/i, '../assets/images/dest_glass_bridge.jpg'],
-  [/Bến thuyền/i, '../assets/images/exp_sup_paddling.jpg'],
-  [/Topview|Chú Đông/i, '../assets/images/exp_cloud_hunting.jpg'],
-  [/Vườn quốc gia|Cây Đa/i, '../assets/images/about_primeval_forest.jpg'],
-  [/Liêng Nung/i, '../assets/images/dest_lieng_nung.jpg'],
-  [/Thác/i, '../assets/images/gallery_mist_trail.jpg'],
-  [/Chợ phiên|M'Nông|S'tiêng|Bom Bo|Âm thanh/i, '../assets/images/about_mnong_culture.jpg'],
+  [/Hồ Tà Đùng/i, 'hero_tadung_aerial.jpg'],
+  [/Khu du lịch Tà Đùng|Cầu kính/i, 'dest_glass_bridge.jpg'],
+  [/Bến thuyền/i, 'exp_sup_paddling.jpg'],
+  [/Topview|Chú Đông/i, 'exp_cloud_hunting.jpg'],
+  [/Vườn quốc gia|Cây Đa/i, 'about_primeval_forest.jpg'],
+  [/Liêng Nung/i, 'dest_lieng_nung.jpg'],
+  [/Thác/i, 'gallery_mist_trail.jpg'],
+  [/Chợ phiên|M'Nông|S'tiêng|Bom Bo|Âm thanh/i, 'about_mnong_culture.jpg'],
 ];
 
 function pickDestImage(name) {
-  for (const [pattern, path] of DEST_IMAGE_RULES) {
-    if (pattern.test(name)) return path;
+  for (const [pattern, file] of DEST_IMAGE_RULES) {
+    if (pattern.test(name)) return file;
   }
-  return '../assets/images/exp_pine_camping.jpg';
+  return 'exp_pine_camping.jpg';
 }
 
 function renderLandmarks(rows) {
@@ -33,7 +33,7 @@ function renderLandmarks(rows) {
       const name = r[1];
       const explanation = (r[2] || '').replace(/\[\d+\]/g, '').trim();
       const reason = (r[3] || '').trim();
-      const imgSrc = LANDMARK_IMAGES[idx % LANDMARK_IMAGES.length];
+      const imgName = LANDMARK_IMAGES[idx % LANDMARK_IMAGES.length];
 
       const paragraphs = explanation
         .split('\n')
@@ -50,7 +50,7 @@ function renderLandmarks(rows) {
       return `
         <article class="bg-surface-container border border-outline-variant rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <div class="lg:col-span-4 relative min-h-[240px]">
-            <img src="${imgSrc}" alt="${escapeHtml(name)}" class="w-full h-full object-cover">
+            <img data-img="${imgName}" alt="${escapeHtml(name)}" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-8 p-4 sm:p-gutter-xl flex flex-col gap-gutter-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -87,7 +87,7 @@ function renderDestinations(filterCluster) {
       (d) => `
       <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="destination-card h-full bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between">
         <div>
-          <img src="${pickDestImage(d.name)}" alt="${escapeHtml(d.name)}" class="w-full h-52 object-cover">
+          <img data-img="${pickDestImage(d.name)}" alt="${escapeHtml(d.name)}" class="w-full h-52 object-cover">
           <div class="p-gutter-lg flex flex-col gap-gutter-sm">
             <span class="inline-block w-fit px-2.5 py-1 rounded-full bg-forest-tint text-secondary font-label text-label-sm">${escapeHtml(d.cluster)}</span>
             <h3 class="font-headline text-title-lg text-primary">${escapeHtml(d.name)}</h3>
@@ -110,6 +110,7 @@ function renderDestinations(filterCluster) {
     `
     )
     .join('');
+  window.SheetAPI.applyImages(grid);
 }
 
 function renderFilterButtons(clusters) {
@@ -148,6 +149,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const landmarksEl = document.getElementById('landmarks-list');
     if (landmarksEl) {
       landmarksEl.innerHTML = renderLandmarks(extractRows(landmarksTable));
+      window.SheetAPI.applyImages(landmarksEl);
     }
 
     const destRows = extractRows(destTable);
