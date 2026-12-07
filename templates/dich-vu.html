@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dịch Vụ &amp; Đặt Tour — TAKBEARTRAVEL</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="../src/tailwind-config.js?v=8"></script>
+  <script src="../src/tailwind-config.js?v=9"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=9">
   <link rel="stylesheet" href="../assets/css/dich-vu.css">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased" data-page="dich-vu">
@@ -23,36 +23,33 @@
         <div class="relative z-10 max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-md">
           <span class="font-label text-label-md text-sun-gold uppercase tracking-wider">TAKBEARTRAVEL</span>
           <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
-            Lịch Trình Tour &amp; Bảng Giá Tà Đùng
+            Lịch Trình Tour Tà Đùng
           </h1>
           <p class="text-body-lg text-on-primary-container max-w-2xl text-pretty">
-            Lịch trình chi tiết tuyến TP.HCM – Lâm Đồng (Tà Đùng) 2N1Đ, 3N2Đ và bảng dự toán chi phí cập nhật trực tiếp.
+            Lịch trình chi tiết tuyến TP.HCM – Lâm Đồng (Tà Đùng) 2N1Đ và 3N2Đ.
           </p>
         </div>
       </section>
 
-      <!-- Section 1: Lịch trình chi tiết & Bảng giá từ Google Sheet -->
+      <!-- Section 1: Lịch trình chi tiết -->
       <section class="max-w-7xl mx-auto px-page-margin py-section">
         <div class="flex flex-col gap-gutter-lg">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
             <div>
-              <span class="font-label text-label-md text-secondary uppercase tracking-wider">Lịch trình &amp; Chi phí</span>
+              <span class="font-label text-label-md text-secondary uppercase tracking-wider">Lịch trình</span>
               <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary mt-1">
-                Chọn Gói Lịch Trình Hoặc Xem Bảng Giá
+                Chọn Gói Lịch Trình
               </h2>
             </div>
 
             <!-- COMPONENT: tabs-horizontal -->
             <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full sm:w-auto">
-              <div role="tablist" aria-label="Chọn gói lịch trình" class="grid grid-cols-3 sm:inline-flex w-full sm:w-auto gap-1 sm:gap-gutter-sm p-1.5 rounded-xl bg-surface-container border border-outline-variant">
+              <div role="tablist" aria-label="Chọn gói lịch trình" class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto gap-1 sm:gap-gutter-sm p-1.5 rounded-xl bg-surface-container border border-outline-variant">
                 <button role="tab" id="tab-2n1d" data-tab="2n1d" aria-selected="true" aria-controls="panel-2n1d" tabindex="0" class="px-2 sm:px-gutter-lg py-2 sm:py-2.5 rounded-md bg-accent text-on-accent font-label text-label-md sm:text-label-lg text-center transition-colors duration-state-change cursor-pointer">
                   <span>Tour 2N1Đ</span>
                 </button>
                 <button role="tab" id="tab-3n2d" data-tab="3n2d" aria-selected="false" aria-controls="panel-3n2d" tabindex="-1" class="px-2 sm:px-gutter-lg py-2 sm:py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label text-label-md sm:text-label-lg text-center transition-colors duration-state-change cursor-pointer">
                   <span>Tour 3N2Đ</span>
-                </button>
-                <button role="tab" id="tab-pricing" data-tab="pricing" aria-selected="false" aria-controls="panel-pricing" tabindex="-1" class="px-2 sm:px-gutter-lg py-2 sm:py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label text-label-md sm:text-label-lg text-center transition-colors duration-state-change cursor-pointer">
-                  <span>Bảng Giá</span>
                 </button>
               </div>
             </div>
@@ -100,14 +97,6 @@
             </div>
           </div>
 
-          <!-- Panel Bảng Giá -->
-          <div role="tabpanel" id="panel-pricing" aria-labelledby="tab-pricing" class="hidden tour-tab-panel flex flex-col gap-gutter-xl">
-            <div id="pricing-content" class="flex flex-col gap-gutter-lg">
-              <div class="bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl text-body-md text-on-surface-variant">
-                Đang tải bảng giá Tour 3N2Đ ...
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -264,9 +253,9 @@
     <div id="site-footer"></div>
   </div>
 
-  <script src="../src/sheets-api.js?v=8"></script>
-  <script src="../src/validate.js?v=8"></script>
-  <script src="../src/layout.js?v=8"></script>
-  <script src="../src/dich-vu.js?v=8"></script>
+  <script src="../src/sheets-api.js?v=9"></script>
+  <script src="../src/validate.js?v=9"></script>
+  <script src="../src/layout.js?v=9"></script>
+  <script src="../src/dich-vu.js?v=9"></script>
 </body>
 </html>

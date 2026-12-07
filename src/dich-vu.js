@@ -1,5 +1,5 @@
 function switchTourTab(tabKey) {
-  const keys = ['2n1d', '3n2d', 'pricing'];
+  const keys = ['2n1d', '3n2d'];
   const activeClasses = 'px-2 sm:px-gutter-lg py-2 sm:py-2.5 rounded-md bg-accent text-on-accent font-label text-label-md sm:text-label-lg text-center transition-colors duration-state-change cursor-pointer';
   const inactiveClasses = 'px-2 sm:px-gutter-lg py-2 sm:py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label text-label-md sm:text-label-lg text-center transition-colors duration-state-change cursor-pointer';
 
@@ -227,59 +227,6 @@ function parsePricingSheet(rows) {
   }
 
   return { items, metrics, totalFc, totalVc };
-}
-
-function renderPricingHtml(pricing) {
-  const { escapeHtml } = window.SheetAPI;
-
-  const summaryCards = pricing.metrics
-    .filter((m) => m.value)
-    .map((m) => `
-      <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-1">
-        <span class="font-label text-label-sm text-secondary">${escapeHtml(m.label)}</span>
-        <span class="font-mono text-title-lg text-primary tabular-nums">${escapeHtml(m.value)}</span>
-        ${m.formula && m.formula !== m.value ? `<span class="text-body-sm text-on-surface-variant">${escapeHtml(m.formula)}</span>` : ''}
-      </div>
-    `)
-    .join('');
-
-  const rowsHtml = pricing.items
-    .map((item) => `
-      <tr class="border-b border-outline-variant hover:bg-surface-container/60">
-        <td class="py-2.5 px-3 font-mono text-body-sm text-secondary">${escapeHtml(item.stt)}</td>
-        <td class="py-2.5 px-3 text-body-md text-primary">${escapeHtml(item.costName)}</td>
-        <td class="py-2.5 px-3 font-mono text-body-sm text-right text-on-surface tabular-nums">${escapeHtml(item.fc || '—')}</td>
-        <td class="py-2.5 px-3 font-mono text-body-sm text-right text-primary tabular-nums">${escapeHtml(item.vc || '—')}</td>
-      </tr>
-    `)
-    .join('');
-
-  return `
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
-      ${summaryCards}
-    </div>
-    <div class="bg-surface-container border border-outline-variant rounded-2xl p-4 sm:p-gutter-xl flex flex-col gap-gutter-md">
-      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-        <h3 class="font-headline text-headline-md text-primary">Chi Tiết Dự Toán Tour 3N2Đ (TAKBEARTRAVEL)</h3>
-        <span class="font-mono text-body-sm text-secondary">Tổng FC: ${escapeHtml(pricing.totalFc)} • Tổng VC/khách: ${escapeHtml(pricing.totalVc)}</span>
-      </div>
-      <div class="w-full overflow-x-auto">
-        <table class="w-full min-w-[540px] text-left border-collapse">
-          <thead>
-            <tr class="border-b-2 border-primary text-label-md text-primary">
-              <th class="py-2.5 px-3">STT</th>
-              <th class="py-2.5 px-3">Hạng mục chi phí</th>
-              <th class="py-2.5 px-3 text-right">Chi phí cố định (FC)</th>
-              <th class="py-2.5 px-3 text-right">Biến phí / khách (VC)</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
 }
 
 function renderBookingSummary(tiers, pricing) {
@@ -512,11 +459,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       );
     }
 
-    const elPricing = document.getElementById('pricing-content');
-    if (elPricing) {
-      elPricing.innerHTML = renderPricingHtml(parsedPricing);
-    }
-
     const elSummary = document.getElementById('booking-pricing-summary');
     if (elSummary) {
       elSummary.innerHTML = renderBookingSummary(parsed3n2d.groupTiers, parsedPricing);
@@ -541,7 +483,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (err) {
     console.error(err);
     const errMsg = `<div class="bg-surface-container border border-error rounded-2xl p-gutter-xl text-error">Không thể tải dữ liệu. Vui lòng tải lại trang sau ít phút.</div>`;
-    ['tour-2n1d-content', 'tour-3n2d-content', 'pricing-content', 'booking-pricing-summary'].forEach((id) => {
+    ['tour-2n1d-content', 'tour-3n2d-content', 'booking-pricing-summary'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = errMsg;
     });
