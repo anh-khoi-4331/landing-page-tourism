@@ -54,3 +54,8 @@ body {
 .mobile-nav-link.is-active {
   color: var(--color-sun-gold);
 }
+
+/* Ảnh chưa có trên sheet: để trống, không hiện icon lỗi hay chữ alt */
+img[data-img]:not([src]) {
+  visibility: hidden;
+}

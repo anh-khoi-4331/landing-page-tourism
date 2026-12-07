@@ -1,11 +1,3 @@
-const LANDMARK_IMAGES = [
-  'hero_tadung_aerial.jpg',
-  'gallery_sunrise_lake.jpg',
-  'dest_lieng_nung.jpg',
-  'about_primeval_forest.jpg',
-  'about_mnong_culture.jpg',
-];
-
 const DEST_IMAGE_RULES = [
   [/Hồ Tà Đùng/i, 'hero_tadung_aerial.jpg'],
   [/Khu du lịch Tà Đùng|Cầu kính/i, 'dest_glass_bridge.jpg'],
@@ -13,7 +5,6 @@ const DEST_IMAGE_RULES = [
   [/Topview|Chú Đông/i, 'exp_cloud_hunting.jpg'],
   [/Vườn quốc gia|Cây Đa/i, 'about_primeval_forest.jpg'],
   [/Liêng Nung/i, 'dest_lieng_nung.jpg'],
-  [/Thác/i, 'gallery_mist_trail.jpg'],
   [/Chợ phiên|M'Nông|S'tiêng|Bom Bo|Âm thanh/i, 'about_mnong_culture.jpg'],
 ];
 
@@ -21,7 +12,7 @@ function pickDestImage(name) {
   for (const [pattern, file] of DEST_IMAGE_RULES) {
     if (pattern.test(name)) return file;
   }
-  return 'exp_pine_camping.jpg';
+  return ''; // không có ảnh đúng địa điểm thì để trống
 }
 
 function renderLandmarks(rows) {
@@ -33,7 +24,7 @@ function renderLandmarks(rows) {
       const name = r[1];
       const explanation = (r[2] || '').replace(/\[\d+\]/g, '').trim();
       const reason = (r[3] || '').trim();
-      const imgName = LANDMARK_IMAGES[idx % LANDMARK_IMAGES.length];
+      const imgName = pickDestImage(name);
 
       const paragraphs = explanation
         .split('\n')
