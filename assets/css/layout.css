@@ -27,8 +27,11 @@
   --color-on-error: #FFFFFF;
 }
 
-html {
+html,
+body {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 .material-symbols-outlined {

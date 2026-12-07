@@ -1,7 +1,7 @@
 function switchTourTab(tabKey) {
   const keys = ['2n1d', '3n2d', 'pricing'];
-  const activeClasses = 'px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label transition-colors duration-state-change cursor-pointer';
-  const inactiveClasses = 'px-gutter-lg py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label transition-colors duration-state-change cursor-pointer';
+  const activeClasses = 'px-2 sm:px-gutter-lg py-2 sm:py-2.5 rounded-md bg-accent text-on-accent font-label text-label-md sm:text-label-lg text-center transition-colors duration-state-change cursor-pointer';
+  const inactiveClasses = 'px-2 sm:px-gutter-lg py-2 sm:py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label text-label-md sm:text-label-lg text-center transition-colors duration-state-change cursor-pointer';
 
   keys.forEach((key) => {
     const tab = document.getElementById(`tab-${key}`);
@@ -104,7 +104,7 @@ function renderScheduleHtml(title, subtitle, parsed) {
   }
 
   let html = `
-    <div class="bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="bg-surface-container border border-outline-variant rounded-2xl p-4 sm:p-gutter-xl flex flex-col gap-gutter-lg">
       <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
         <div>
           <h3 class="font-headline text-headline-md text-primary">${escapeHtml(title)}</h3>
@@ -121,7 +121,7 @@ function renderScheduleHtml(title, subtitle, parsed) {
           <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
           <span>${escapeHtml(dayName)}</span>
         </h4>
-        <ol class="flex flex-col gap-gutter-md border-l-2 border-secondary pl-gutter-lg">
+        <ol class="flex flex-col gap-gutter-md border-l-2 border-secondary pl-3 sm:pl-gutter-lg">
     `;
 
     for (const item of items) {
@@ -259,24 +259,26 @@ function renderPricingHtml(pricing) {
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
       ${summaryCards}
     </div>
-    <div class="bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl flex flex-col gap-gutter-md overflow-x-auto">
+    <div class="bg-surface-container border border-outline-variant rounded-2xl p-4 sm:p-gutter-xl flex flex-col gap-gutter-md">
       <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
         <h3 class="font-headline text-headline-md text-primary">Chi Tiết Dự Toán Tour 3N2Đ (TAKBEARTRAVEL)</h3>
         <span class="font-mono text-body-sm text-secondary">Tổng FC: ${escapeHtml(pricing.totalFc)} • Tổng VC/khách: ${escapeHtml(pricing.totalVc)}</span>
       </div>
-      <table class="w-full text-left border-collapse">
-        <thead>
-          <tr class="border-b-2 border-primary text-label-md text-primary">
-            <th class="py-2.5 px-3">STT</th>
-            <th class="py-2.5 px-3">Hạng mục chi phí</th>
-            <th class="py-2.5 px-3 text-right">Chi phí cố định (FC)</th>
-            <th class="py-2.5 px-3 text-right">Biến phí / khách (VC)</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rowsHtml}
-        </tbody>
-      </table>
+      <div class="w-full overflow-x-auto">
+        <table class="w-full min-w-[540px] text-left border-collapse">
+          <thead>
+            <tr class="border-b-2 border-primary text-label-md text-primary">
+              <th class="py-2.5 px-3">STT</th>
+              <th class="py-2.5 px-3">Hạng mục chi phí</th>
+              <th class="py-2.5 px-3 text-right">Chi phí cố định (FC)</th>
+              <th class="py-2.5 px-3 text-right">Biến phí / khách (VC)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      </div>
     </div>
   `;
 }

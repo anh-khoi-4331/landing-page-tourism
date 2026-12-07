@@ -1,63 +1,67 @@
 <header class="bg-primary text-on-primary sticky top-0 z-50 border-b border-primary-container">
-  <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
-    <a href="index.html" class="inline-flex items-center gap-gutter-sm shrink-0">
-      <span class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-sun-gold">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">landscape</span>
+  <div class="max-w-7xl mx-auto px-4 sm:px-page-margin h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-gutter-lg">
+    <a href="index.html" class="inline-flex items-center gap-2 sm:gap-gutter-sm min-w-0">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-secondary flex items-center justify-center text-sun-gold shrink-0">
+        <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">landscape</span>
       </span>
-      <span class="font-headline text-title-lg text-on-primary tracking-tight">TAKBEARTRAVEL</span>
+      <span class="font-headline text-title-md sm:text-title-lg text-on-primary tracking-tight truncate">TAKBEARTRAVEL</span>
     </a>
 
     <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-gutter-xl">
       <a href="index.html" data-nav="index"
-        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change">Trang
+        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change whitespace-nowrap">Trang
         chủ</a>
       <a href="gioi-thieu.html" data-nav="gioi-thieu"
-        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change">Giới
+        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change whitespace-nowrap">Giới
         thiệu</a>
       <a href="dich-vu.html" data-nav="dich-vu"
-        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change">Dịch
+        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change whitespace-nowrap">Dịch
         vụ</a>
       <a href="cam-nang.html" data-nav="cam-nang"
-        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change">Cẩm
+        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change whitespace-nowrap">Cẩm
         nang</a>
       <a href="thu-vien.html" data-nav="thu-vien"
-        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change">Thư
+        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change whitespace-nowrap">Thư
         viện</a>
       <a href="lien-he.html" data-nav="lien-he"
-        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change">Liên
+        class="nav-link font-label text-label-lg text-on-primary hover:text-sun-gold pb-1 transition-colors duration-state-change whitespace-nowrap">Liên
         hệ</a>
     </nav>
 
-    <div class="flex items-center gap-gutter-sm shrink-0">
+    <div class="flex items-center gap-2 sm:gap-gutter-sm shrink-0">
       <!-- COMPONENT: button-primary -->
       <a href="dich-vu.html#dat-tour" data-component-id="button-primary" data-component-type="button"
         data-component-variant="primary"
-        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors duration-state-change ease-state-change">
+        class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors duration-state-change ease-state-change whitespace-nowrap">
         <span data-design-text-token="label-lg">Đặt Tour Ngay</span>
       </a>
       <button type="button" id="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-nav"
         aria-label="Mở menu điều hướng"
-        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-container text-on-primary">
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-container text-on-primary shrink-0">
         <span class="material-symbols-outlined" aria-hidden="true">menu</span>
       </button>
     </div>
   </div>
 
   <div id="mobile-nav"
-    class="hidden lg:hidden bg-primary-container border-t border-secondary px-page-margin py-gutter-md">
+    class="hidden lg:hidden bg-primary-container border-t border-secondary px-4 sm:px-page-margin py-gutter-md">
     <div class="flex flex-col gap-gutter-sm">
       <a href="index.html" data-nav="index"
-        class="mobile-nav-link font-label text-label-lg text-on-primary py-1">Trang chủ</a>
+        class="mobile-nav-link font-label text-label-lg text-on-primary py-1.5">Trang chủ</a>
       <a href="gioi-thieu.html" data-nav="gioi-thieu"
-        class="mobile-nav-link font-label text-label-lg text-on-primary py-1">Giới thiệu</a>
+        class="mobile-nav-link font-label text-label-lg text-on-primary py-1.5">Giới thiệu</a>
       <a href="dich-vu.html" data-nav="dich-vu"
-        class="mobile-nav-link font-label text-label-lg text-on-primary py-1">Dịch vụ</a>
+        class="mobile-nav-link font-label text-label-lg text-on-primary py-1.5">Dịch vụ</a>
       <a href="cam-nang.html" data-nav="cam-nang"
-        class="mobile-nav-link font-label text-label-lg text-on-primary py-1">Cẩm nang</a>
+        class="mobile-nav-link font-label text-label-lg text-on-primary py-1.5">Cẩm nang</a>
       <a href="thu-vien.html" data-nav="thu-vien"
-        class="mobile-nav-link font-label text-label-lg text-on-primary py-1">Thư viện</a>
+        class="mobile-nav-link font-label text-label-lg text-on-primary py-1.5">Thư viện</a>
       <a href="lien-he.html" data-nav="lien-he"
-        class="mobile-nav-link font-label text-label-lg text-on-primary py-1">Liên hệ</a>
+        class="mobile-nav-link font-label text-label-lg text-on-primary py-1.5">Liên hệ</a>
+      <a href="dich-vu.html#dat-tour"
+        class="sm:hidden mt-2 inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label text-label-lg">
+        Đặt Tour Ngay
+      </a>
     </div>
   </div>
 </header>

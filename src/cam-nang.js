@@ -32,7 +32,7 @@ function renderNotes(groupFilter) {
   grid.innerHTML = list
     .map(
       (n) => `
-      <article class="bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex gap-gutter-lg items-start">
+      <article class="bg-surface-container border border-outline-variant rounded-xl p-4 sm:p-gutter-xl flex gap-3 sm:gap-gutter-lg items-start">
         <div class="w-12 h-12 rounded-xl bg-primary text-sun-gold flex items-center justify-center shrink-0">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">${getGroupIcon(n.group)}</span>
         </div>

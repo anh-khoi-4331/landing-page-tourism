@@ -52,7 +52,7 @@ function renderLandmarks(rows) {
           <div class="lg:col-span-4 relative min-h-[240px]">
             <img src="${imgSrc}" alt="${escapeHtml(name)}" class="w-full h-full object-cover">
           </div>
-          <div class="lg:col-span-8 p-gutter-xl flex flex-col gap-gutter-sm">
+          <div class="lg:col-span-8 p-4 sm:p-gutter-xl flex flex-col gap-gutter-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-mono text-label-md text-secondary">Địa danh #${idx + 1}</span>
               <h3 class="font-headline text-headline-md text-primary w-full">${escapeHtml(name)}</h3>

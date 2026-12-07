@@ -43,16 +43,16 @@
             </div>
 
             <!-- COMPONENT: tabs-horizontal -->
-            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
-              <div role="tablist" aria-label="Chọn gói lịch trình" class="inline-flex flex-wrap gap-gutter-sm p-1.5 rounded-xl bg-surface-container border border-outline-variant">
-                <button role="tab" id="tab-2n1d" data-tab="2n1d" aria-selected="true" aria-controls="panel-2n1d" tabindex="0" class="px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label transition-colors duration-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Tour 2N1Đ</span>
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full sm:w-auto">
+              <div role="tablist" aria-label="Chọn gói lịch trình" class="grid grid-cols-3 sm:inline-flex w-full sm:w-auto gap-1 sm:gap-gutter-sm p-1.5 rounded-xl bg-surface-container border border-outline-variant">
+                <button role="tab" id="tab-2n1d" data-tab="2n1d" aria-selected="true" aria-controls="panel-2n1d" tabindex="0" class="px-2 sm:px-gutter-lg py-2 sm:py-2.5 rounded-md bg-accent text-on-accent font-label text-label-md sm:text-label-lg text-center transition-colors duration-state-change cursor-pointer">
+                  <span>Tour 2N1Đ</span>
                 </button>
-                <button role="tab" id="tab-3n2d" data-tab="3n2d" aria-selected="false" aria-controls="panel-3n2d" tabindex="-1" class="px-gutter-lg py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label transition-colors duration-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Tour 3N2Đ</span>
+                <button role="tab" id="tab-3n2d" data-tab="3n2d" aria-selected="false" aria-controls="panel-3n2d" tabindex="-1" class="px-2 sm:px-gutter-lg py-2 sm:py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label text-label-md sm:text-label-lg text-center transition-colors duration-state-change cursor-pointer">
+                  <span>Tour 3N2Đ</span>
                 </button>
-                <button role="tab" id="tab-pricing" data-tab="pricing" aria-selected="false" aria-controls="panel-pricing" tabindex="-1" class="px-gutter-lg py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label transition-colors duration-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Bảng Giá 3N2Đ</span>
+                <button role="tab" id="tab-pricing" data-tab="pricing" aria-selected="false" aria-controls="panel-pricing" tabindex="-1" class="px-2 sm:px-gutter-lg py-2 sm:py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label text-label-md sm:text-label-lg text-center transition-colors duration-state-change cursor-pointer">
+                  <span>Bảng Giá</span>
                 </button>
               </div>
             </div>
@@ -144,7 +144,7 @@
           </div>
 
           <!-- Right: Dark Forest Green Booking & Payment Form -->
-          <div class="lg:col-span-6 bg-primary text-on-primary rounded-2xl p-gutter-xl border border-primary-container flex flex-col gap-gutter-lg">
+          <div class="lg:col-span-6 bg-primary text-on-primary rounded-2xl p-5 sm:p-gutter-xl border border-primary-container flex flex-col gap-gutter-lg">
             <div>
               <h3 class="font-headline text-headline-lg text-sun-gold mb-2">Đặt Tour &amp; Thanh Toán Trực Tuyến</h3>
               <p class="text-body-sm text-on-primary-container">
