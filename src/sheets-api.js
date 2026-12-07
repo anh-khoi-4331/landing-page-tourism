@@ -13,7 +13,7 @@
 
   // Đơn hàng: sheet riêng (để Hạn chế), web KHÔNG đọc trực tiếp mà chỉ gọi qua Apps Script.
   // Dán URL Web App từ Google Apps Script (file src/google-apps-script-orders.gs) để bật ghi và tra cứu đơn ở tab "Đơn hàng Website"
-  const ORDER_WEBAPP_URL = '';
+  const ORDER_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbw1a3fY9ZWtNzkvYNme01mRhG7EuNCs2yK_v6_bVL3i3-GdM4AbBZJ6gL23kSvHdDSdnA/exec';
 
   const cache = new Map();
 
