@@ -15,8 +15,6 @@
   <div class="min-h-screen flex flex-col">
     <div id="site-header"></div>
 
-
-
     <main class="flex-1">
 
       <!-- Page Banner with Breadcrumb -->
@@ -26,174 +24,52 @@
           <nav aria-label="Breadcrumb" class="inline-flex items-center gap-gutter-sm text-label-md text-sun-gold">
             <a href="index.html" class="hover:underline">Trang chủ</a>
             <span aria-hidden="true">/</span>
-            <span class="text-on-primary">Giới thiệu</span>
+            <span class="text-on-primary">Giới thiệu &amp; Điểm đến</span>
           </nav>
           <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
-            Về Vùng Đất Đại Ngàn Tà Đùng
+            Thuyết Minh Địa Danh &amp; 16 Điểm Đến Tà Đùng
           </h1>
           <p class="text-body-lg text-on-primary-container max-w-2xl text-pretty">
-            Hơn 40 hòn đảo xanh giữa mây trời và bản sắc văn hóa người M&#39;Nông.
+            Tìm hiểu nguồn gốc tên gọi, truyền thuyết bản địa Mạ – M&#39;Nông và tổng hợp các điểm tham quan trọng tâm dọc tuyến TP.HCM – Lâm Đồng.
           </p>
         </div>
       </section>
 
-      <!-- Section 1: Lịch sử hình thành & phát triển (2-Column Alternating) -->
-      <section class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-section">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center">
-          <div class="flex flex-col gap-gutter-md">
-            <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 1 • Lịch sử hình thành</span>
-            <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
-              Từ Dòng Sông Đồng Nai Thượng Đến Hồ Thủy Điện 47 Đảo Xanh
-            </h2>
-            <p class="text-body-lg text-on-surface-variant text-pretty">
-              Ở độ cao <span class="font-mono tabular-nums text-primary">1.000m</span> trên cao nguyên Mơ Nông, lòng hồ thủy điện rộng <span class="font-mono tabular-nums text-primary">5.000 ha</span> ôm trọn hơn 40 đỉnh đồi xanh, tạo nên &#34;Vịnh Hạ Long của Tây Nguyên&#34;.
-            </p>
-          </div>
-          <div class="rounded-2xl overflow-hidden border border-outline-variant">
-            <img src="../assets/images/about_primeval_forest.jpg" alt="Rừng nguyên sinh bao quanh lòng hồ Tà Đùng" class="w-full h-80 object-cover">
-          </div>
+      <!-- Section 1: Thuyết minh địa danh trong tour (từ Google Sheet) -->
+      <section class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="max-w-3xl flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 1 • Thuyết minh địa danh trong tour</span>
+          <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
+            Ngôn Ngữ Bản Địa, Truyền Thuyết &amp; Địa Mạo Tà Đùng
+          </h2>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center">
-          <div class="order-2 lg:order-1 rounded-2xl overflow-hidden border border-outline-variant">
-            <img src="../assets/images/about_mnong_culture.jpg" alt="Không gian văn hóa cồng chiêng người M&#39;Nông" class="w-full h-80 object-cover">
-          </div>
-          <div class="order-1 lg:order-2 flex flex-col gap-gutter-md">
-            <span class="font-label text-label-md text-secondary uppercase tracking-wider">Bản sắc bản địa</span>
-            <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
-              Nhịp Sống Cồng Chiêng &amp; Cộng Đồng Người M&#39;Nông
-            </h2>
-            <p class="text-body-lg text-on-surface-variant text-pretty">
-              Đồng bào M&#39;Nông tại Đắk Som giữ nghề dệt thổ cẩm, rượu cần men lá và tiếng chiêng ngân vang — đồng hành cùng chúng tôi trong từng chuyến đi.
-            </p>
+        <div id="landmarks-list" class="flex flex-col gap-gutter-lg">
+          <div class="bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl text-body-md text-on-surface-variant">
+            Đang tải thuyết minh địa danh từ Google Sheet...
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Điểm tham quan & vui chơi cần biết (6 Detail Cards) -->
-      <section id="diem-tham-quan" class="bg-surface border-t border-outline-variant py-section">
-        <div class="max-w-7xl mx-auto px-page-margin">
-          <div class="max-w-2xl flex flex-col gap-gutter-sm mb-gutter-xl">
-            <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 2 • Điểm đến nổi bật</span>
-            <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
-              Điểm Tham Quan &amp; Vui Chơi Cần Biết
-            </h2>
+      <!-- Section 2: 16 Điểm tham quan Tà Đùng (từ Google Sheet) -->
+      <section id="diem-tham-quan" class="bg-surface-container border-t border-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 2 • Điểm đến nổi bật</span>
+              <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
+                Tổng Hợp Các Điểm Tham Quan Tại Tà Đùng
+              </h2>
+            </div>
+            <div id="destination-stats" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            <!-- 1. Khu bảo tồn thiên nhiên Tà Đùng -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between">
-              <div>
-                <img src="../assets/images/about_primeval_forest.jpg" alt="Khu bảo tồn thiên nhiên Tà Đùng" class="w-full h-56 object-cover">
-                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                  <h3 class="font-headline text-title-lg text-primary">Khu bảo tồn thiên nhiên Tà Đùng</h3>
-                  <p class="text-body-md text-on-surface-variant text-pretty">
-                    Rừng kín thường xanh rộng 20.900 ha với cổ thụ trăm tuổi và nhiều loài chim quý.
-                  </p>
-                </div>
-              </div>
-              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant">
-                <a href="dich-vu.html#dat-tour" class="inline-flex items-center justify-center gap-gutter-xs w-full py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors">
-                  <span data-design-text-token="label-md">Đặt tour đi điểm này</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </a>
-              </footer>
-            </article>
+          <div id="destination-filters" role="tablist" aria-label="Lọc theo cụm điểm đến" class="flex flex-wrap items-center gap-gutter-sm"></div>
 
-            <!-- 2. Cầu kính Tà Đùng -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between">
-              <div>
-                <img src="../assets/images/dest_glass_bridge.jpg" alt="Cầu kính Tà Đùng nhìn xuống thung lũng" class="w-full h-56 object-cover">
-                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                  <h3 class="font-headline text-title-lg text-primary">Cầu kính Tà Đùng</h3>
-                  <p class="text-body-md text-on-surface-variant text-pretty">
-                    Ngắm toàn cảnh thung lũng và mặt hồ từ trên cao giữa mây trời lộng gió.
-                  </p>
-                </div>
-              </div>
-              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant">
-                <a href="dich-vu.html#dat-tour" class="inline-flex items-center justify-center gap-gutter-xs w-full py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors">
-                  <span data-design-text-token="label-md">Đặt tour đi điểm này</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </a>
-              </footer>
-            </article>
-
-            <!-- 3. Đỉnh săn mây toàn cảnh -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between">
-              <div>
-                <img src="../assets/images/exp_cloud_hunting.jpg" alt="Đỉnh săn mây toàn cảnh Tà Đùng" class="w-full h-56 object-cover">
-                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                  <h3 class="font-headline text-title-lg text-primary">Đỉnh săn mây toàn cảnh</h3>
-                  <p class="text-body-md text-on-surface-variant text-pretty">
-                    Điểm đón bình minh đẹp nhất với biển mây trắng trôi qua các chóp đảo.
-                  </p>
-                </div>
-              </div>
-              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant">
-                <a href="dich-vu.html#dat-tour" class="inline-flex items-center justify-center gap-gutter-xs w-full py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors">
-                  <span data-design-text-token="label-md">Đặt tour đi điểm này</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </a>
-              </footer>
-            </article>
-
-            <!-- 4. Chèo Kayak/SUP trên hồ -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between">
-              <div>
-                <img src="../assets/images/exp_sup_paddling.jpg" alt="Chèo Kayak và SUP trên hồ Tà Đùng" class="w-full h-56 object-cover">
-                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                  <h3 class="font-headline text-title-lg text-primary">Chèo Kayak / SUP trên hồ</h3>
-                  <p class="text-body-md text-on-surface-variant text-pretty">
-                    Tự tay chèo thuyền len qua các đảo xanh trên mặt hồ phẳng lặng.
-                  </p>
-                </div>
-              </div>
-              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant">
-                <a href="dich-vu.html#dat-tour" class="inline-flex items-center justify-center gap-gutter-xs w-full py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors">
-                  <span data-design-text-token="label-md">Đặt tour đi điểm này</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </a>
-              </footer>
-            </article>
-
-            <!-- 5. Thác Liêng Nung -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between">
-              <div>
-                <img src="../assets/images/dest_lieng_nung.jpg" alt="Thác Liêng Nung hùng vĩ giữa rừng xanh" class="w-full h-56 object-cover">
-                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                  <h3 class="font-headline text-title-lg text-primary">Thác Liêng Nung</h3>
-                  <p class="text-body-md text-on-surface-variant text-pretty">
-                    Thác nước cao 30m đổ xuống vách đá bazan mát lạnh giữa rừng cây.
-                  </p>
-                </div>
-              </div>
-              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant">
-                <a href="dich-vu.html#dat-tour" class="inline-flex items-center justify-center gap-gutter-xs w-full py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors">
-                  <span data-design-text-token="label-md">Đặt tour đi điểm này</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </a>
-              </footer>
-            </article>
-
-            <!-- 6. Đêm lửa trại cồng chiêng -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between">
-              <div>
-                <img src="../assets/images/about_mnong_culture.jpg" alt="Đêm lửa trại cồng chiêng Tây Nguyên" class="w-full h-56 object-cover">
-                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                  <h3 class="font-headline text-title-lg text-primary">Đêm lửa trại cồng chiêng</h3>
-                  <p class="text-body-md text-on-surface-variant text-pretty">
-                    Giao lưu vòng xoang, rượu cần và sử thi M&#39;Nông bên ánh lửa ấm.
-                  </p>
-                </div>
-              </div>
-              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant">
-                <a href="dich-vu.html#dat-tour" class="inline-flex items-center justify-center gap-gutter-xs w-full py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors">
-                  <span data-design-text-token="label-md">Đặt tour đi điểm này</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </a>
-              </footer>
-            </article>
+          <div id="destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <div class="col-span-full bg-surface border border-outline-variant rounded-xl p-gutter-xl text-body-md text-on-surface-variant">
+              Đang tải danh sách điểm đến từ Google Sheet...
+            </div>
           </div>
         </div>
       </section>
@@ -203,6 +79,8 @@
     <div id="site-footer"></div>
   </div>
 
+  <script src="../src/sheets-api.js"></script>
   <script src="../src/layout.js"></script>
+  <script src="../src/gioi-thieu.js"></script>
 </body>
 </html>

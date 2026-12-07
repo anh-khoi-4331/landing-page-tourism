@@ -191,6 +191,28 @@
         </div>
       </section>
 
+      <!-- Live Sheet Highlights Section -->
+      <section class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-secondary uppercase tracking-wider">Dữ liệu trực tiếp • TAKBEARTRAVEL</span>
+            <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
+              Tổng Quan Tuyến Tour &amp; Điểm Đến Nổi Bật
+            </h2>
+          </div>
+          <a href="gioi-thieu.html#diem-tham-quan" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:text-primary transition-colors">
+            <span>Xem toàn bộ 16 điểm đến</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div id="home-live-highlights" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="col-span-full bg-surface-container border border-outline-variant rounded-xl p-gutter-lg text-body-md text-on-surface-variant">
+            Đang đồng bộ dữ liệu từ Google Sheet...
+          </div>
+        </div>
+      </section>
+
       <!-- Quick Booking CTA Block -->
       <section class="max-w-7xl mx-auto px-page-margin py-section">
         <div class="bg-primary text-on-primary rounded-2xl p-gutter-xl lg:p-section flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl border border-primary-container">
@@ -203,7 +225,7 @@
               Sẵn Sàng Cho Chuyến Đi Về Với Đại Ngàn Cuối Tuần Này?
             </h2>
             <p class="text-body-lg text-on-primary-container text-pretty">
-              Nhóm nhỏ tối đa 12 khách mỗi đoàn để giữ trọn sự bình yên. Giá tour trọn gói từ <span class="font-mono text-sun-gold tabular-nums">2.450.000đ</span>/người.
+              Nhóm từ 10–15 khách xuất phát TP.HCM (Xe 16 chỗ). Giá tour 3N2Đ trọn gói từ <span id="home-live-price" class="font-mono text-sun-gold tabular-nums">3.596.000đ</span>/người.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
@@ -223,6 +245,8 @@
     <div id="site-footer"></div>
   </div>
 
+  <script src="../src/sheets-api.js"></script>
   <script src="../src/layout.js"></script>
+  <script src="../src/index.js"></script>
 </body>
 </html>

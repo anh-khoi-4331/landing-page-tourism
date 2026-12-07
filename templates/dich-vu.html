@@ -15,93 +15,65 @@
   <div class="min-h-screen flex flex-col">
     <div id="site-header"></div>
 
-
-
     <main class="flex-1">
 
       <!-- Page Banner -->
       <section class="relative bg-primary text-on-primary py-section overflow-hidden">
         <img src="../assets/images/exp_pine_camping.jpg" alt="Khu lều cắm trại giữa rừng thông Tà Đùng" class="absolute inset-0 w-full h-full object-cover opacity-30">
         <div class="relative z-10 max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-md">
-          <span class="font-label text-label-md text-sun-gold uppercase tracking-wider">Dịch vụ trọn gói</span>
+          <span class="font-label text-label-md text-sun-gold uppercase tracking-wider">TAKBEARTRAVEL • Dữ liệu trực tiếp từ Google Sheet</span>
           <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
-            Lịch Trình Trải Nghiệm &amp; Đặt Tour
+            Lịch Trình Tour &amp; Bảng Giá Tà Đùng
           </h1>
           <p class="text-body-lg text-on-primary-container max-w-2xl text-pretty">
-            Chọn hành trình 2N1Đ hoặc 3N2Đ kèm Glamping gỗ rừng thông và đặc sản Tây Nguyên.
+            Lịch trình chi tiết tuyến TP.HCM – Lâm Đồng (Tà Đùng) 2N1Đ, 3N2Đ và bảng dự toán chi phí cập nhật trực tiếp.
           </p>
         </div>
       </section>
 
-      <!-- Section 1: Lịch trình chi tiết & Nơi lưu trú -->
+      <!-- Section 1: Lịch trình chi tiết & Bảng giá từ Google Sheet -->
       <section class="max-w-7xl mx-auto px-page-margin py-section">
         <div class="flex flex-col gap-gutter-lg">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
             <div>
-              <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 1 • Lịch trình &amp; Lưu trú</span>
+              <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 1 • Lịch trình &amp; Chi phí</span>
               <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary mt-1">
-                Chọn Gói Lịch Trình Phù Hợp
+                Chọn Gói Lịch Trình Hoặc Xem Bảng Giá
               </h2>
             </div>
 
             <!-- COMPONENT: tabs-horizontal -->
             <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
               <div role="tablist" aria-label="Chọn gói lịch trình" class="inline-flex flex-wrap gap-gutter-sm p-1.5 rounded-xl bg-surface-container border border-outline-variant">
-                <button role="tab" id="tab-2n1d" aria-selected="true" aria-controls="panel-2n1d" tabindex="0" class="px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label transition-colors duration-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Tour 2 Ngày 1 Đêm</span>
+                <button role="tab" id="tab-2n1d" data-tab="2n1d" aria-selected="true" aria-controls="panel-2n1d" tabindex="0" class="px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Tour 2N1Đ</span>
                 </button>
-                <button role="tab" id="tab-3n2d" aria-selected="false" aria-controls="panel-3n2d" tabindex="-1" class="px-gutter-lg py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label transition-colors duration-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Tour 3 Ngày 2 Đêm</span>
+                <button role="tab" id="tab-3n2d" data-tab="3n2d" aria-selected="false" aria-controls="panel-3n2d" tabindex="-1" class="px-gutter-lg py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Tour 3N2Đ</span>
+                </button>
+                <button role="tab" id="tab-pricing" data-tab="pricing" aria-selected="false" aria-controls="panel-pricing" tabindex="-1" class="px-gutter-lg py-2.5 rounded-md text-on-surface-variant hover:text-primary font-label transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Bảng Giá 3N2Đ</span>
                 </button>
               </div>
             </div>
           </div>
 
           <!-- Panel 2N1Đ -->
-          <div role="tabpanel" id="panel-2n1d" aria-labelledby="tab-2n1d" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-            <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl flex flex-col gap-gutter-lg">
-              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
-                <div>
-                  <h3 class="font-headline text-headline-md text-primary">Tour Săn Mây &amp; Chèo SUP (2N1Đ)</h3>
-                  <p class="text-body-sm text-secondary">Khởi hành cuối tuần • Nhóm nhỏ 4–12 khách</p>
-                </div>
-                <span class="px-gutter-md py-1.5 rounded-full bg-sun-tint text-on-sun-tint font-mono text-mono-md tabular-nums">2.450.000đ</span>
+          <div role="tabpanel" id="panel-2n1d" aria-labelledby="tab-2n1d" class="tour-tab-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div id="tour-2n1d-content" class="lg:col-span-8 flex flex-col gap-gutter-lg">
+              <div class="bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl text-body-md text-on-surface-variant">
+                Đang tải lịch trình Tour 2N1Đ từ Google Sheet...
               </div>
-
-              <!-- Timeline -->
-              <ol class="flex flex-col gap-gutter-md border-l-2 border-secondary pl-gutter-lg">
-                <li class="flex flex-col gap-gutter-xs">
-                  <span class="font-mono text-label-md text-secondary tabular-nums">Ngày 1 • 08:30 – 11:30</span>
-                  <h4 class="font-headline text-title-lg text-primary">Đón đoàn Gia Nghĩa &amp; Thác Liêng Nung</h4>
-                  <p class="text-body-md text-on-surface-variant">Check-in thác nước, ăn trưa cơm lam và nhận lều Glamping view hồ.</p>
-                </li>
-                <li class="flex flex-col gap-gutter-xs">
-                  <span class="font-mono text-label-md text-secondary tabular-nums">Ngày 1 • 15:00 – 18:00</span>
-                  <h4 class="font-headline text-title-lg text-primary">Chèo SUP lòng hồ &amp; Đón hoàng hôn</h4>
-                  <p class="text-body-md text-on-surface-variant">Chèo SUP khám phá các đảo xanh trên mặt hồ phẳng lặng.</p>
-                </li>
-                <li class="flex flex-col gap-gutter-xs">
-                  <span class="font-mono text-label-md text-secondary tabular-nums">Ngày 1 • 19:00 – 21:30</span>
-                  <h4 class="font-headline text-title-lg text-primary">Tiệc nướng &amp; Đêm lửa trại cồng chiêng</h4>
-                  <p class="text-body-md text-on-surface-variant">Thưởng thức lẩu lá rừng, gà nướng và giao lưu cồng chiêng M&#39;Nông.</p>
-                </li>
-                <li class="flex flex-col gap-gutter-xs">
-                  <span class="font-mono text-label-md text-secondary tabular-nums">Ngày 2 • 05:15 – 11:00</span>
-                  <h4 class="font-headline text-title-lg text-primary">Săn mây đỉnh đồi, Cầu kính &amp; Kết thúc</h4>
-                  <p class="text-body-md text-on-surface-variant">Đón biển mây sớm với cà phê Tây Nguyên và dạo bước Cầu kính.</p>
-                </li>
-              </ol>
             </div>
 
-            <!-- Stay & Cuisine Highlights -->
-            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
               <article class="bg-surface-container border border-outline-variant rounded-2xl overflow-hidden">
                 <img src="../assets/images/stay_glamping_interior.jpg" alt="Nội thất lều Glamping gỗ ấm cúng nhìn ra hồ Tà Đùng" class="w-full h-52 object-cover">
                 <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-sm text-secondary uppercase">Nơi lưu trú</span>
-                  <h3 class="font-headline text-headline-md text-primary">Lều Glamping Gỗ Rừng Thông</h3>
+                  <span class="font-label text-label-sm text-secondary uppercase">Lưu trú gợi ý</span>
+                  <h3 class="font-headline text-headline-md text-primary">Tà Đùng Topview Homestay</h3>
                   <p class="text-body-md text-on-surface-variant">
-                    Sàn gỗ thông cao ráo, nệm ấm <span class="tabular-nums">2–4</span> khách/lều, cửa sổ hướng thẳng mặt hồ.
+                    Phòng view hồ 2 người/phòng, tặng kèm bữa sáng và miễn phí vé check-in KDL Tà Đùng.
                   </p>
                 </div>
               </article>
@@ -109,118 +81,64 @@
               <article class="bg-surface-container border border-outline-variant rounded-2xl overflow-hidden">
                 <img src="../assets/images/food_local_cuisine.jpg" alt="Thực đơn đặc sản núi rừng Tây Nguyên" class="w-full h-48 object-cover">
                 <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-sm text-secondary uppercase">Thực đơn bản địa</span>
-                  <h3 class="font-headline text-headline-md text-primary">Đặc Sản Núi Rừng Đắk Nông</h3>
+                  <span class="font-label text-label-sm text-secondary uppercase">Ẩm thực tuyến tour</span>
+                  <h3 class="font-headline text-headline-md text-primary">Đặc Sản Núi Rừng Tây Nguyên</h3>
                   <p class="text-body-md text-on-surface-variant">
-                    Cơm lam ống tre, gà đồi nướng, canh thụt đọt mây và cá lăng Sêrêpốk.
+                    Tiệc nướng BBQ, cơm lam, gà đồi nướng và cá lăng lòng hồ.
                   </p>
                 </div>
               </article>
             </div>
           </div>
 
-          <!-- Panel 3N2Đ (Hidden by default) -->
-          <div role="tabpanel" id="panel-3n2d" aria-labelledby="tab-3n2d" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-            <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl flex flex-col gap-gutter-lg">
-              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
-                <div>
-                  <h3 class="font-headline text-headline-md text-primary">Tour Khám Phá Chuyên Sâu (3N2Đ)</h3>
-                  <p class="text-body-sm text-secondary">Bao gồm trekking Khu bảo tồn Tà Đùng</p>
-                </div>
-                <span class="px-gutter-md py-1.5 rounded-full bg-sun-tint text-on-sun-tint font-mono text-mono-md tabular-nums">3.690.000đ</span>
+          <!-- Panel 3N2Đ -->
+          <div role="tabpanel" id="panel-3n2d" aria-labelledby="tab-3n2d" class="hidden tour-tab-panel flex flex-col gap-gutter-xl">
+            <div id="tour-3n2d-content" class="flex flex-col gap-gutter-lg">
+              <div class="bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl text-body-md text-on-surface-variant">
+                Đang tải lịch trình Tour 3N2Đ từ Google Sheet...
               </div>
-
-              <ol class="flex flex-col gap-gutter-md border-l-2 border-secondary pl-gutter-lg">
-                <li class="flex flex-col gap-gutter-xs">
-                  <span class="font-mono text-label-md text-secondary tabular-nums">Ngày 1 • 09:00 – 21:00</span>
-                  <h4 class="font-headline text-title-lg text-primary">Thác Liêng Nung, Chèo SUP &amp; Lửa trại</h4>
-                  <p class="text-body-md text-on-surface-variant">Nhận lều view hồ, chèo SUP chiều và giao lưu cồng chiêng M&#39;Nông.</p>
-                </li>
-                <li class="flex flex-col gap-gutter-xs">
-                  <span class="font-mono text-label-md text-secondary tabular-nums">Ngày 2 • 05:30 – 17:00</span>
-                  <h4 class="font-headline text-title-lg text-primary">Săn mây &amp; Trekking 8km Rừng Nguyên Sinh</h4>
-                  <p class="text-body-md text-on-surface-variant">Đi bộ xuyên rừng cùng kiểm lâm bản địa và ăn trưa dã ngoại bên suối.</p>
-                </li>
-                <li class="flex flex-col gap-gutter-xs">
-                  <span class="font-mono text-label-md text-secondary tabular-nums">Ngày 3 • 07:00 – 12:00</span>
-                  <h4 class="font-headline text-title-lg text-primary">Cầu kính Tà Đùng &amp; Buôn Đắk Som</h4>
-                  <p class="text-body-md text-on-surface-variant">Tham quan dệt thổ cẩm, thưởng thức cà phê mộc trước khi về.</p>
-                </li>
-              </ol>
             </div>
+          </div>
 
-            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
-              <article class="bg-surface-container border border-outline-variant rounded-2xl overflow-hidden">
-                <img src="../assets/images/stay_glamping_interior.jpg" alt="Khu lều Glamping gỗ view hồ" class="w-full h-52 object-cover">
-                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-sm text-secondary uppercase">Lưu trú 2 đêm</span>
-                  <h3 class="font-headline text-headline-md text-primary">Lều Glamping Gỗ Rừng Thông</h3>
-                  <p class="text-body-md text-on-surface-variant">
-                    Nghỉ 2 đêm giữa rừng thông yên tĩnh, phòng tắm nước nóng riêng.
-                  </p>
-                </div>
-              </article>
-
-              <article class="bg-surface-container border border-outline-variant rounded-2xl overflow-hidden">
-                <img src="../assets/images/food_local_cuisine.jpg" alt="Thực đơn 6 bữa đặc sản" class="w-full h-48 object-cover">
-                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-sm text-secondary uppercase">Trọn gói 7 bữa ăn</span>
-                  <h3 class="font-headline text-headline-md text-primary">Ẩm Thực Bản Địa &amp; Dã Ngoại</h3>
-                  <p class="text-body-md text-on-surface-variant">
-                    Gồm 2 bữa sáng, 3 bữa trưa dã ngoại và 2 bữa tối BBQ núi rừng.
-                  </p>
-                </div>
-              </article>
+          <!-- Panel Bảng Giá -->
+          <div role="tabpanel" id="panel-pricing" aria-labelledby="tab-pricing" class="hidden tour-tab-panel flex flex-col gap-gutter-xl">
+            <div id="pricing-content" class="flex flex-col gap-gutter-lg">
+              <div class="bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl text-body-md text-on-surface-variant">
+                Đang tải bảng giá Tour 3N2Đ từ Google Sheet...
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Bảng giá minh bạch & Form Đặt Tour -->
+      <!-- Section 2: Bảng Giá & Biểu mẫu Đặt Tour -->
       <section id="dat-tour" class="bg-surface-container border-t border-outline-variant py-section">
         <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
-          <!-- Left: Pricing & Policy -->
+          <!-- Left: Group Pricing Summary -->
           <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
-            <div class="flex flex-col gap-gutter-sm">
-              <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 2 • Bảng giá minh bạch</span>
-              <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
-                Chi Phí Trọn Gói Không Phát Sinh
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 2 • Quy mô đoàn &amp; Giá bán</span>
+              <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary">
+                Bảng Giá Theo Quy Mô Đoàn
               </h2>
+              <p class="text-body-md text-on-surface-variant">
+                Đơn vị tổ chức: Công ty TNHH Du lịch &amp; Lữ hành TAKBEARTRAVEL. Dữ liệu giá được đồng bộ từ Google Sheet.
+              </p>
             </div>
 
-            <div class="flex flex-col gap-gutter-md">
-              <div class="bg-surface border border-outline-variant rounded-xl p-gutter-lg flex items-center justify-between gap-gutter-md">
-                <div>
-                  <h3 class="font-headline text-title-lg text-primary">Gói 2 Ngày 1 Đêm (Khởi hành Đắk Nông)</h3>
-                  <p class="text-body-sm text-on-surface-variant">Đón tại TP. Gia Nghĩa • Nhóm 4 – 12 khách</p>
-                </div>
-                <span class="font-mono text-headline-md text-primary tabular-nums shrink-0">2.450.000đ</span>
-              </div>
-
-              <div class="bg-surface border border-outline-variant rounded-xl p-gutter-lg flex items-center justify-between gap-gutter-md">
-                <div>
-                  <h3 class="font-headline text-title-lg text-primary">Gói 3 Ngày 2 Đêm (Kèm Trekking Rừng Già)</h3>
-                  <p class="text-body-sm text-on-surface-variant">Bao gồm giấy phép vào rừng &amp; kiểm lâm dẫn đường</p>
-                </div>
-                <span class="font-mono text-headline-md text-primary tabular-nums shrink-0">3.690.000đ</span>
-              </div>
-
-              <div class="bg-sun-tint border border-sun-gold rounded-xl p-gutter-lg flex items-center justify-between gap-gutter-md">
-                <div>
-                  <h3 class="font-headline text-title-lg text-on-sun-tint">Phụ thu xe Limousine khứ hồi TP.HCM</h3>
-                  <p class="text-body-sm text-on-sun-tint">Đón trả tận nơi tại Quận 1 / Hàng Xanh</p>
-                </div>
-                <span class="font-mono text-headline-md text-on-sun-tint tabular-nums shrink-0">+650.000đ</span>
+            <div id="booking-pricing-summary" class="flex flex-col gap-gutter-md">
+              <div class="bg-surface border border-outline-variant rounded-xl p-gutter-lg text-body-md text-on-surface-variant">
+                Đang tải bảng giá...
               </div>
             </div>
 
-            <div class="bg-surface border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
-              <h3 class="font-headline text-title-lg text-primary">Chính sách bao gồm</h3>
+            <div class="bg-forest-tint border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-primary">Tiêu chuẩn phục vụ trong tour</h3>
               <ul class="flex flex-col gap-gutter-xs text-body-md text-on-surface-variant">
-                <li class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">check_circle</span><span>Lều Glamping gỗ view hồ (2–4 khách/lều), đầy đủ chăn nệm sạch.</span></li>
-                <li class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">check_circle</span><span>Toàn bộ vé tham quan, thuyền SUP, áo phao và bảo hiểm du lịch 100 triệu đồng.</span></li>
-                <li class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">check_circle</span><span>Các bữa ăn đặc sản bản địa, nước uống và dụng cụ y tế sơ cứu.</span></li>
+                <li class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">check_circle</span><span>Xe du lịch 16 chỗ Limousine/Transit hoặc Hyundai Solati đời mới suốt tuyến.</span></li>
+                <li class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">check_circle</span><span>Lưu trú Tà Đùng Topview Homestay (2 người/phòng), tặng kèm ăn sáng.</span></li>
+                <li class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">check_circle</span><span>Du thuyền ngắm hồ, chèo SUP/Kayak, áo phao và bảo hiểm du lịch mạo hiểm.</span></li>
               </ul>
             </div>
           </div>
@@ -229,27 +147,27 @@
           <div class="lg:col-span-6 bg-primary text-on-primary rounded-2xl p-gutter-xl border border-primary-container">
             <h3 class="font-headline text-headline-lg text-sun-gold mb-2">Đặt Tour Trực Tuyến</h3>
             <p class="text-body-sm text-on-primary-container mb-gutter-lg">
-              Điền thông tin dưới đây, điều hành viên Tà Đùng Wild Tour sẽ gọi xác nhận giữ chỗ trong 15 phút.
+              Điền thông tin dưới đây, điều hành viên sẽ liên hệ xác nhận lịch trình và báo giá theo số lượng khách.
             </p>
 
             <form id="booking-form" class="flex flex-col gap-gutter-md">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="text-label-md text-on-primary">Họ và tên *</span>
-                  <input type="text" required placeholder="Nguyễn Minh Anh" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                  <input type="text" name="fullName" required placeholder="Nguyễn Minh Anh" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
                 </label>
 
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="text-label-md text-on-primary">Số điện thoại *</span>
-                  <input type="tel" required placeholder="0908 123 456" inputmode="numeric" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                  <input type="tel" name="phone" required placeholder="0908 123 456" inputmode="numeric" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
                 </label>
               </div>
 
               <label class="flex flex-col gap-gutter-xs">
                 <span class="text-label-md text-on-primary">Chọn gói tour *</span>
-                <select class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
-                  <option>Tour 2 Ngày 1 Đêm — Săn Mây &amp; Chèo SUP (2.450.000đ)</option>
-                  <option>Tour 3 Ngày 2 Đêm — Trekking Rừng Già &amp; Hồ (3.690.000đ)</option>
+                <select id="booking-tour-select" name="tourPackage" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                  <option>Tour 2 Ngày 1 Đêm TP.HCM – Tà Đùng</option>
+                  <option>Tour Khám Phá 3 Ngày 2 Đêm TP.HCM – Tà Đùng</option>
                   <option>Tour Riêng Theo Nhóm Gia Đình / Công Ty</option>
                 </select>
               </label>
@@ -257,18 +175,18 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="text-label-md text-on-primary">Ngày khởi hành dự kiến *</span>
-                  <input type="date" required class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                  <input type="date" name="departureDate" required class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
                 </label>
 
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="text-label-md text-on-primary">Số lượng khách *</span>
-                  <input type="number" min="1" max="30" value="2" required class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md tabular-nums">
+                  <input type="number" name="guests" min="1" max="30" value="12" required class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md tabular-nums">
                 </label>
               </div>
 
               <label class="flex flex-col gap-gutter-xs">
-                <span class="text-label-md text-on-primary">Yêu cầu riêng (ăn chay, đón từ TP.HCM, lều đôi...)</span>
-                <textarea rows="3" placeholder="Ví dụ: Nhóm có 1 bạn ăn chay trường, cần đặt thêm xe Limousine từ TP.HCM." class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md"></textarea>
+                <span class="text-label-md text-on-primary">Yêu cầu riêng (ăn chay, điểm đón TP.HCM, lều đôi...)</span>
+                <textarea name="notes" rows="3" placeholder="Ví dụ: Nhóm 12 khách đi từ TP.HCM, có 1 bạn ăn chay." class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md"></textarea>
               </label>
 
               <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors duration-state-change cursor-pointer">
@@ -276,9 +194,11 @@
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
               </button>
 
-              <div id="booking-success" class="hidden p-gutter-md rounded-md bg-secondary text-on-secondary text-body-sm flex items-center gap-gutter-sm">
-                <span class="material-symbols-outlined text-sun-gold" aria-hidden="true">verified</span>
-                <span>Đã ghi nhận yêu cầu đặt tour của bạn! Chúng tôi sẽ liên hệ qua số điện thoại trong ít phút.</span>
+              <div id="booking-success" role="status" aria-live="polite" class="hidden p-gutter-md rounded-md bg-secondary text-on-secondary text-body-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-sun-gold shrink-0" aria-hidden="true">verified</span>
+                  <span>Đã ghi nhận yêu cầu đặt tour của bạn! Chúng tôi sẽ liên hệ qua số điện thoại trong ít phút.</span>
+                </div>
               </div>
             </form>
           </div>
@@ -291,6 +211,7 @@
     <div id="site-footer"></div>
   </div>
 
+  <script src="../src/sheets-api.js"></script>
   <script src="../src/layout.js"></script>
   <script src="../src/dich-vu.js"></script>
 </body>

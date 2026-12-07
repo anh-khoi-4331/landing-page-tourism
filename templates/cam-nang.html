@@ -15,8 +15,6 @@
   <div class="min-h-screen flex flex-col">
     <div id="site-header"></div>
 
-
-
     <main class="flex-1">
 
       <!-- Page Banner -->
@@ -24,127 +22,74 @@
         <img src="../assets/images/gallery_mist_trail.jpg" alt="Con đường mòn xuyên rừng thông trong sương sớm Tà Đùng" class="absolute inset-0 w-full h-full object-cover opacity-35">
         <div class="absolute inset-0 bg-primary/70"></div>
         <div class="relative z-10 max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-md">
-          <span class="font-label text-label-md text-sun-gold uppercase tracking-wider">Kinh nghiệm bản địa</span>
+          <span class="font-label text-label-md text-sun-gold uppercase tracking-wider">Kinh nghiệm bản địa • Đồng bộ Google Sheet</span>
           <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
-            Cẩm Nang Khám Phá Tà Đùng
+            Những Điều Cần Lưu Ý Khi Du Lịch Tà Đùng
           </h1>
           <p class="text-body-lg text-on-primary-container max-w-2xl text-pretty">
-            Hành trang gọn nhẹ và những câu chuyện thú vị trước chuyến đi.
+            Tổng hợp hướng dẫn chi tiết về thời gian tham quan, vật dụng chuẩn bị, cảnh báo giao thông Quốc lộ 28 và an toàn trải nghiệm.
           </p>
         </div>
       </section>
 
-      <!-- Section 1: Những điều bạn nên biết khi đến du lịch tại Tà Đùng -->
-      <section class="max-w-7xl mx-auto px-page-margin py-section">
-        <div class="max-w-2xl flex flex-col gap-gutter-sm mb-gutter-xl">
+      <!-- Section 1: Những điều cần lưu ý từ Google Sheet -->
+      <section class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
           <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 1 • Lưu ý thực tế</span>
           <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
-            Những Điều Bạn Nên Biết Khi Đến Du Lịch Tại Tà Đùng
+            Cẩm Nang Chuẩn Bị &amp; An Toàn Tuyến Điểm
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-          <!-- Info Block 1 -->
-          <article class="bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex gap-gutter-lg items-start">
-            <div class="w-14 h-14 rounded-xl bg-primary text-sun-gold flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">wb_twilight</span>
-            </div>
-            <div class="flex flex-col gap-gutter-xs">
-              <h3 class="font-headline text-headline-md text-primary">Thời điểm săn mây lý tưởng</h3>
-              <p class="font-label text-label-md text-secondary tabular-nums">Tháng 11 – Tháng 4 (Mùa khô)</p>
-              <p class="text-body-md text-on-surface-variant text-pretty">
-                Trời trong xanh, nắng ấm ban ngày và biển mây dày đặc lúc <span class="tabular-nums">05:00 – 06:30</span> sáng.
-              </p>
-            </div>
-          </article>
+        <div id="notes-filters" role="tablist" aria-label="Lọc nhóm lưu ý" class="flex flex-wrap items-center gap-gutter-sm"></div>
 
-          <!-- Info Block 2 -->
-          <article class="bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex gap-gutter-lg items-start">
-            <div class="w-14 h-14 rounded-xl bg-primary text-sun-gold flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checkroom</span>
-            </div>
-            <div class="flex flex-col gap-gutter-xs">
-              <h3 class="font-headline text-headline-md text-primary">Trang phục giữ ấm ban đêm</h3>
-              <p class="font-label text-label-md text-secondary tabular-nums">Nhiệt độ đêm 15°C – 18°C</p>
-              <p class="text-body-md text-on-surface-variant text-pretty">
-                Mang áo khoác gió, tất dày, khăn choàng và giày thể thao bám tốt khi leo đồi.
-              </p>
-            </div>
-          </article>
-
-          <!-- Info Block 3 -->
-          <article class="bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex gap-gutter-lg items-start">
-            <div class="w-14 h-14 rounded-xl bg-primary text-sun-gold flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">backpack</span>
-            </div>
-            <div class="flex flex-col gap-gutter-xs">
-              <h3 class="font-headline text-headline-md text-primary">Vật dụng đi rừng &amp; chống côn trùng</h3>
-              <p class="font-label text-label-md text-secondary">An toàn khi trekking &amp; chèo SUP</p>
-              <p class="text-body-md text-on-surface-variant text-pretty">
-                Kem chống nắng, xịt chống muỗi, đèn pin nhỏ, bình nước cá nhân và túi chống nước.
-              </p>
-            </div>
-          </article>
-
-          <!-- Info Block 4 -->
-          <article class="bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex gap-gutter-lg items-start">
-            <div class="w-14 h-14 rounded-xl bg-primary text-sun-gold flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">eco</span>
-            </div>
-            <div class="flex flex-col gap-gutter-xs">
-              <h3 class="font-headline text-headline-md text-primary">Quy tắc bảo vệ rừng nguyên sinh</h3>
-              <p class="font-label text-label-md text-secondary">Không rác thải nhựa</p>
-              <p class="text-body-md text-on-surface-variant text-pretty">
-                Không hái lan rừng, không xả rác xuống hồ và chỉ đốt lửa tại bếp quy định.
-              </p>
-            </div>
-          </article>
+        <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <div class="col-span-full bg-surface-container border border-outline-variant rounded-xl p-gutter-xl text-body-md text-on-surface-variant">
+            Đang tải cẩm nang lưu ý từ Google Sheet...
+          </div>
         </div>
       </section>
 
-      <!-- Section 2: Có thể bạn chưa biết (Editorial Magazine Cards on Light Sun-Gold Tint) -->
-      <section class="bg-surface-container border-t border-outline-variant py-section">
+      <!-- Section 2: Bản sắc & Tài nguyên nổi bật -->
+      <section class="bg-forest-tint border-t border-outline-variant py-section">
         <div class="max-w-7xl mx-auto px-page-margin">
           <div class="max-w-2xl flex flex-col gap-gutter-sm mb-gutter-xl">
-            <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 2 • Tạp chí khám phá</span>
+            <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 2 • Khám phá văn hóa &amp; sinh thái</span>
             <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
-              Có Thể Bạn Chưa Biết Về Tà Đùng
+              Những Điểm Nhấn Không Thể Bỏ Lỡ
             </h2>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            <!-- Story 1: Sự tích tên gọi Tà Đùng -->
-            <article class="h-full bg-sun-tint border border-sun-gold rounded-2xl overflow-hidden flex flex-col justify-between">
-              <img src="../assets/images/about_mnong_culture.jpg" alt="Truyền thuyết tên gọi Tà Đùng của người M&#39;Nông" class="w-full h-56 object-cover">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="guide-card h-full bg-sun-tint border border-sun-gold rounded-2xl overflow-hidden flex flex-col justify-between">
+              <img src="../assets/images/about_mnong_culture.jpg" alt="Văn hóa cồng chiêng của người M&#39;Nông" class="w-full h-52 object-cover">
               <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-                <span class="font-label text-label-sm text-primary uppercase tracking-wider">Truyền thuyết bản địa</span>
-                <h3 class="font-headline text-headline-md text-on-sun-tint">Sự Tích Tên Gọi &#34;Tà Đùng&#34;</h3>
-                <p class="text-body-md text-on-sun-tint text-pretty">
-                  Trong tiếng M&#39;Nông, Tà Đùng là ngọn núi thiêng cao nhất vùng — nơi già làng xưa tế trời cầu mưa thuận gió hòa.
+                <span class="font-label text-label-sm text-on-sun-tint uppercase tracking-wider">Văn hóa bản địa</span>
+                <h3 class="font-headline text-headline-md text-primary">Đêm Cồng Chiêng &amp; Rượu Cần M&#39;Nông</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty">
+                  Giao lưu di sản cồng chiêng Tây Nguyên, múa xoang quanh ánh lửa hồng và thưởng thức cơm lam nướng ống tre.
                 </p>
               </div>
             </article>
 
-            <!-- Story 2: Hệ sinh thái hơn 1.000 loài thực vật -->
-            <article class="h-full bg-sun-tint border border-sun-gold rounded-2xl overflow-hidden flex flex-col justify-between">
-              <img src="../assets/images/guide_wild_orchid.jpg" alt="Phong lan rừng quý hiếm tại Vườn Quốc gia Tà Đùng" class="w-full h-56 object-cover">
+            <article class="guide-card h-full bg-sun-tint border border-sun-gold rounded-2xl overflow-hidden flex flex-col justify-between">
+              <img src="../assets/images/guide_wild_orchid.jpg" alt="Phong lan rừng quý hiếm tại Vườn Quốc gia Tà Đùng" class="w-full h-52 object-cover">
               <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-                <span class="font-label text-label-sm text-primary uppercase tracking-wider">Kho báu sinh học</span>
-                <h3 class="font-headline text-headline-md text-on-sun-tint">Hơn 1.400 Loài Thực Vật Quý</h3>
-                <p class="text-body-md text-on-sun-tint text-pretty">
-                  Nơi đây lưu giữ trên <span class="tabular-nums">1.400</span> loài thực vật cùng nhiều giống lan rừng đặc hữu quý hiếm.
+                <span class="font-label text-label-sm text-on-sun-tint uppercase tracking-wider">Hệ sinh thái VQG</span>
+                <h3 class="font-headline text-headline-md text-primary">Vườn Quốc Gia &amp; Cây Đa Di Sản</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty">
+                  Vùng bảo tồn rộng hơn 20.000 ha với hàng trăm loài chim đặc hữu, lan rừng quý hiếm và Cây Đa Di Sản ngàn năm.
                 </p>
               </div>
             </article>
 
-            <!-- Story 3: Món ăn bản địa ít người biết -->
-            <article class="h-full bg-sun-tint border border-sun-gold rounded-2xl overflow-hidden flex flex-col justify-between">
-              <img src="../assets/images/food_local_cuisine.jpg" alt="Mâm cơm đặc sản núi rừng Tây Nguyên" class="w-full h-56 object-cover">
+            <article class="guide-card h-full bg-sun-tint border border-sun-gold rounded-2xl overflow-hidden flex flex-col justify-between">
+              <img src="../assets/images/food_local_cuisine.jpg" alt="Mâm cơm đặc sản núi rừng Tây Nguyên" class="w-full h-52 object-cover">
               <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-                <span class="font-label text-label-sm text-primary uppercase tracking-wider">Hương vị đại ngàn</span>
-                <h3 class="font-headline text-headline-md text-on-sun-tint">Món Canh Thụt &amp; Lá Bép Rừng</h3>
-                <p class="text-body-md text-on-sun-tint text-pretty">
-                  Canh thụt nấu trong ống nứa với đọt mây, cà đắng và lá bép rừng có vị ngọt thanh khó quên.
+                <span class="font-label text-label-sm text-on-sun-tint uppercase tracking-wider">Ẩm thực cao nguyên</span>
+                <h3 class="font-headline text-headline-md text-primary">Cá Lăng Hồ &amp; Lá Bép Rừng</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty">
+                  Thưởng thức cá lăng nướng, cá chép hồ om dưa, canh thụt và rau dớn xào tỏi đậm vị núi rừng Lâm Đồng.
                 </p>
               </div>
             </article>
@@ -157,6 +102,8 @@
     <div id="site-footer"></div>
   </div>
 
+  <script src="../src/sheets-api.js"></script>
   <script src="../src/layout.js"></script>
+  <script src="../src/cam-nang.js"></script>
 </body>
 </html>
