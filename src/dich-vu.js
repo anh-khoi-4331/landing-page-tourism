@@ -367,6 +367,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   updateBookingPricePreview();
 
+  const dateInput = document.querySelector('#booking-form input[name="departureDate"]');
+  if (dateInput) {
+    dateInput.min = localDate(1);
+    dateInput.max = localDate(365);
+  }
+
   const bookingForm = document.getElementById('booking-form');
   const bookingSuccess = document.getElementById('booking-success');
   const bookingSuccessText = document.getElementById('booking-success-text');
@@ -397,7 +403,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const payload = {
         customerCode,
         customerName: String(formData.get('fullName') || '').trim(),
-        phone: String(formData.get('phone') || '').trim(),
+        phone: normalizePhone(formData.get('phone') || ''),
         email: String(formData.get('email') || '').trim(),
         address: String(formData.get('address') || '').trim(),
         orderDate,
@@ -441,7 +447,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (lookupForm && lookupPhone && lookupCode && lookupResult) {
     lookupForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const phone = lookupPhone.value.trim();
+      const phone = normalizePhone(lookupPhone.value);
       const code = lookupCode.value.trim();
       if (!phone || !code) return;
 

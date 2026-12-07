@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dịch Vụ &amp; Đặt Tour — TAKBEARTRAVEL</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="../src/tailwind-config.js?v=5"></script>
+  <script src="../src/tailwind-config.js?v=6"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/layout.css?v=5">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=6">
   <link rel="stylesheet" href="../assets/css/dich-vu.css">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased" data-page="dich-vu">
@@ -153,24 +153,24 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="text-label-md text-on-primary">Tên khách hàng *</span>
-                  <input type="text" name="fullName" required placeholder="Nguyễn Minh Anh" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                  <input type="text" name="fullName" maxlength="60" required placeholder="Nguyễn Minh Anh" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
                 </label>
 
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="text-label-md text-on-primary">Số điện thoại *</span>
-                  <input type="tel" name="phone" required placeholder="0908 123 456" inputmode="numeric" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                  <input type="tel" name="phone" maxlength="15" required placeholder="0908 123 456" inputmode="numeric" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
                 </label>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="text-label-md text-on-primary">Email nhận xác nhận *</span>
-                  <input type="email" name="email" required placeholder="minhanh@gmail.com" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                  <input type="email" name="email" maxlength="100" required placeholder="minhanh@gmail.com" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
                 </label>
 
                 <label class="flex flex-col gap-gutter-xs">
                   <span class="text-label-md text-on-primary">Địa chỉ / Điểm đón khách *</span>
-                  <input type="text" name="address" required placeholder="Quận 1, TP.HCM" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
+                  <input type="text" name="address" maxlength="200" required placeholder="Quận 1, TP.HCM" class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md">
                 </label>
               </div>
 
@@ -226,7 +226,7 @@
 
               <label class="flex flex-col gap-gutter-xs">
                 <span class="text-label-md text-on-primary">Ghi chú thêm (ăn chay, đón điểm riêng, lều đôi...)</span>
-                <textarea name="notes" rows="2" placeholder="Ví dụ: Có 1 khách ăn chay trường." class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md"></textarea>
+                <textarea name="notes" maxlength="500" rows="2" placeholder="Ví dụ: Có 1 khách ăn chay trường." class="w-full px-gutter-md py-2.5 rounded-md bg-surface text-on-surface border border-outline focus:border-sun-gold focus:ring-1 focus:ring-sun-gold text-body-md"></textarea>
               </label>
 
               <button type="submit" id="booking-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors duration-state-change cursor-pointer">
@@ -246,8 +246,8 @@
             <div class="pt-gutter-md border-t border-secondary/70 flex flex-col gap-gutter-sm">
               <h4 class="font-headline text-title-md text-sun-gold">Tra Cứu Đơn Hàng Đã Đặt</h4>
               <form id="order-lookup-form" class="flex flex-wrap gap-2">
-                <input type="tel" id="order-lookup-phone" required aria-label="Số điện thoại đặt tour" placeholder="Số điện thoại" class="flex-1 min-w-[160px] px-gutter-md py-2 rounded-md bg-surface text-on-surface border border-outline text-body-sm">
-                <input type="text" id="order-lookup-code" required aria-label="Mã khách hàng" placeholder="Mã khách hàng (TB-...)" class="flex-1 min-w-[160px] px-gutter-md py-2 rounded-md bg-surface text-on-surface border border-outline text-body-sm">
+                <input type="tel" id="order-lookup-phone" name="phone" maxlength="15" required aria-label="Số điện thoại đặt tour" placeholder="Số điện thoại" class="flex-1 min-w-[160px] px-gutter-md py-2 rounded-md bg-surface text-on-surface border border-outline text-body-sm">
+                <input type="text" id="order-lookup-code" name="customerCode" maxlength="9" required aria-label="Mã khách hàng" placeholder="Mã khách hàng (TB-...)" class="flex-1 min-w-[160px] px-gutter-md py-2 rounded-md bg-surface text-on-surface border border-outline text-body-sm">
                 <button type="submit" class="px-gutter-md py-2 rounded-md bg-sun-gold text-on-sun-gold font-label text-label-md hover:bg-accent transition-colors cursor-pointer">
                   Tra cứu
                 </button>
@@ -264,8 +264,9 @@
     <div id="site-footer"></div>
   </div>
 
-  <script src="../src/sheets-api.js?v=5"></script>
-  <script src="../src/layout.js?v=5"></script>
-  <script src="../src/dich-vu.js?v=5"></script>
+  <script src="../src/sheets-api.js?v=6"></script>
+  <script src="../src/validate.js?v=6"></script>
+  <script src="../src/layout.js?v=6"></script>
+  <script src="../src/dich-vu.js?v=6"></script>
 </body>
 </html>

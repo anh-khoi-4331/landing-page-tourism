@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Liên Hệ &amp; Góp Ý — TAKBEARTRAVEL</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="../src/tailwind-config.js?v=5"></script>
+  <script src="../src/tailwind-config.js?v=6"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/layout.css?v=5">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=6">
   <link rel="stylesheet" href="../assets/css/lien-he.css">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased" data-page="lien-he">
@@ -212,7 +212,7 @@
             <form id="feedback-form" class="flex flex-col gap-gutter-md">
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span class="text-label-md text-primary" data-design-text-token="label-md">Họ tên của bạn *</span>
-                <input type="text" name="fullName" required placeholder="Nhập họ tên" class="w-full px-gutter-md py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary text-body-md">
+                <input type="text" name="fullName" maxlength="60" required placeholder="Nhập họ tên" class="w-full px-gutter-md py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary text-body-md">
               </label>
 
               <label class="flex flex-col gap-gutter-xs">
@@ -227,7 +227,7 @@
 
               <label class="flex flex-col gap-gutter-xs">
                 <span class="text-label-md text-primary">Nội dung góp ý *</span>
-                <textarea name="message" rows="4" required placeholder="Chia sẻ trải nghiệm hoặc đề xuất của bạn..." class="w-full px-gutter-md py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary text-body-md"></textarea>
+                <textarea name="message" maxlength="1000" rows="4" required placeholder="Chia sẻ trải nghiệm hoặc đề xuất của bạn..." class="w-full px-gutter-md py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary text-body-md"></textarea>
               </label>
 
               <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-accent text-on-accent font-label hover:bg-sun-gold transition-colors duration-state-change cursor-pointer">
@@ -252,8 +252,9 @@
     <div id="site-footer"></div>
   </div>
 
-  <script src="../src/sheets-api.js?v=5"></script>
-  <script src="../src/layout.js?v=5"></script>
-  <script src="../src/lien-he.js?v=5"></script>
+  <script src="../src/sheets-api.js?v=6"></script>
+  <script src="../src/validate.js?v=6"></script>
+  <script src="../src/layout.js?v=6"></script>
+  <script src="../src/lien-he.js?v=6"></script>
 </body>
 </html>

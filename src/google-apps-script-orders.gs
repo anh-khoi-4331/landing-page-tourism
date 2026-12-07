@@ -29,6 +29,11 @@ function doPost(e) {
       return jsonResponse({ ok: true, orders: findOrders(sheet, data.phone, data.customerCode) });
     }
 
+    const invalid = validateOrder(data);
+    if (invalid) {
+      return jsonResponse({ ok: false, error: invalid });
+    }
+
     // Cột A: STT, cột B -> O: thông tin đơn
     const rowValues = [
       '', // A: STT (writeOrder điền)
@@ -53,6 +58,22 @@ function doPost(e) {
   } catch (err) {
     return jsonResponse({ ok: false, error: err.message });
   }
+}
+
+// Người lạ có thể gọi thẳng URL, bỏ qua kiểm tra trên web (src/validate.js) nên kiểm lại ở đây.
+function validateOrder(data) {
+  const text = (v) => String(v || '').trim();
+  const within = (v, min, max) => text(v).length >= min && text(v).length <= max;
+  if (!/^TB-[0-9]{6}$/.test(text(data.customerCode))) return 'Mã khách hàng không hợp lệ.';
+  if (!within(data.customerName, 2, 60)) return 'Họ tên không hợp lệ.';
+  if (!/^0([35789][0-9]{8}|2[0-9]{9})$/.test(text(data.phone))) return 'Số điện thoại không hợp lệ.';
+  if (!within(data.email, 5, 100) || !/^[^@ ]+@[^@ ]+[.][^@ ]{2,}$/.test(text(data.email))) return 'Email không hợp lệ.';
+  if (!within(data.address, 5, 200)) return 'Địa chỉ không hợp lệ.';
+  if (!within(data.product, 1, 200)) return 'Gói tour không hợp lệ.';
+  const quantity = Number(data.quantity);
+  if (!(quantity >= 1 && quantity <= 30 && quantity % 1 === 0)) return 'Số khách không hợp lệ.';
+  if (!within(data.paymentMethod, 0, 60) || !within(data.paymentStatus, 0, 30) || !within(data.orderDate, 0, 20) || !within(data.note, 0, 600)) return 'Dữ liệu quá dài.';
+  return '';
 }
 
 // Không dùng appendRow: nó ghi sau cả các hàng trống đã định dạng sẵn (đơn rơi xuống hàng 101).
