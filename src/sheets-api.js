@@ -140,7 +140,8 @@
     if (!cell) return '';
     const val = cell.f !== undefined && cell.f !== null ? cell.f : cell.v;
     if (val === undefined || val === null) return '';
-    return String(val).trim();
+    // vài ô trên sheet gõ sẵn "&amp;"; đổi về "&" để không hiện nguyên văn (lúc render vẫn escape lại)
+    return String(val).replace(/&amp;/g, '&').trim();
   }
 
   function extractRows(table) {

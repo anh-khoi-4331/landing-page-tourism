@@ -3,7 +3,7 @@ const DEST_IMAGE_RULES = [
   [/Khu du lịch Tà Đùng|Cầu kính/i, 'dest_glass_bridge.jpg'],
   [/Bến thuyền/i, 'exp_sup_paddling.jpg'],
   [/Topview|Chú Đông/i, 'exp_cloud_hunting.jpg'],
-  [/Vườn quốc gia|Cây Đa/i, 'about_primeval_forest.jpg'],
+  [/Vườn quốc gia/i, 'about_primeval_forest.jpg'],
   [/Liêng Nung/i, 'dest_lieng_nung.jpg'],
   [/Chợ phiên|M'Nông|S'tiêng|Bom Bo|Âm thanh/i, 'about_mnong_culture.jpg'],
 ];
