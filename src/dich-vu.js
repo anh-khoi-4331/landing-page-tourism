@@ -110,7 +110,6 @@ function renderScheduleHtml(title, subtitle, parsed) {
           <h3 class="font-headline text-headline-md text-primary">${escapeHtml(title)}</h3>
           <p class="text-body-sm text-secondary">${escapeHtml(subtitle)}</p>
         </div>
-        <span class="px-gutter-md py-1.5 rounded-full bg-sun-tint text-on-sun-tint font-label text-label-md">Đồng bộ Google Sheet</span>
       </div>
   `;
 

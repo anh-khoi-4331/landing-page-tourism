@@ -1,16 +1,22 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Giới Thiệu &amp; Điểm Đến — TAKBEARTRAVEL</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../src/tailwind-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/layout.css">
   <link rel="stylesheet" href="../assets/css/gioi-thieu.css">
 </head>
+
 <body class="bg-surface text-on-surface font-body antialiased" data-page="gioi-thieu">
   <div class="min-h-screen flex flex-col">
     <div id="site-header"></div>
@@ -19,7 +25,8 @@
 
       <!-- Page Banner with Breadcrumb -->
       <section class="relative bg-primary text-on-primary py-section overflow-hidden">
-        <img src="../assets/images/hero_tadung_aerial.jpg" alt="Toàn cảnh hồ Tà Đùng" class="absolute inset-0 w-full h-full object-cover opacity-30">
+        <img src="../assets/images/hero_tadung_aerial.jpg" alt="Toàn cảnh hồ Tà Đùng"
+          class="absolute inset-0 w-full h-full object-cover opacity-30">
         <div class="relative z-10 max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-md">
           <nav aria-label="Breadcrumb" class="inline-flex items-center gap-gutter-sm text-label-md text-sun-gold">
             <a href="index.html" class="hover:underline">Trang chủ</a>
@@ -27,10 +34,11 @@
             <span class="text-on-primary">Giới thiệu &amp; Điểm đến</span>
           </nav>
           <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
-            Thuyết Minh Địa Danh &amp; 16 Điểm Đến Tà Đùng
+            Địa Danh &amp; 16 Điểm Đến Tà Đùng
           </h1>
           <p class="text-body-lg text-on-primary-container max-w-2xl text-pretty">
-            Tìm hiểu nguồn gốc tên gọi, truyền thuyết bản địa Mạ – M&#39;Nông và tổng hợp các điểm tham quan trọng tâm dọc tuyến TP.HCM – Lâm Đồng.
+            Tìm hiểu nguồn gốc tên gọi, truyền thuyết bản địa Mạ – M&#39;Nông và tổng hợp các điểm tham quan trọng tâm
+            dọc tuyến TP.HCM – Lâm Đồng.
           </p>
         </div>
       </section>
@@ -38,15 +46,17 @@
       <!-- Section 1: Thuyết minh địa danh trong tour (từ Google Sheet) -->
       <section class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
         <div class="max-w-3xl flex flex-col gap-gutter-sm">
-          <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 1 • Thuyết minh địa danh trong tour</span>
+          <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 1 • Thuyết minh địa danh
+            trong tour</span>
           <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
             Ngôn Ngữ Bản Địa, Truyền Thuyết &amp; Địa Mạo Tà Đùng
           </h2>
         </div>
 
         <div id="landmarks-list" class="flex flex-col gap-gutter-lg">
-          <div class="bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl text-body-md text-on-surface-variant">
-            Đang tải thuyết minh địa danh từ Google Sheet...
+          <div
+            class="bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl text-body-md text-on-surface-variant">
+            Đang tải thuyết minh địa danh ...
           </div>
         </div>
       </section>
@@ -56,7 +66,8 @@
         <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
             <div class="max-w-2xl flex flex-col gap-gutter-sm">
-              <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 2 • Điểm đến nổi bật</span>
+              <span class="font-label text-label-md text-secondary uppercase tracking-wider">Phần 2 • Điểm đến nổi
+                bật</span>
               <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary text-balance">
                 Tổng Hợp Các Điểm Tham Quan Tại Tà Đùng
               </h2>
@@ -64,11 +75,14 @@
             <div id="destination-stats" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <div id="destination-filters" role="tablist" aria-label="Lọc theo cụm điểm đến" class="flex flex-wrap items-center gap-gutter-sm"></div>
+          <div id="destination-filters" role="tablist" aria-label="Lọc theo cụm điểm đến"
+            class="flex flex-wrap items-center gap-gutter-sm"></div>
 
-          <div id="destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            <div class="col-span-full bg-surface border border-outline-variant rounded-xl p-gutter-xl text-body-md text-on-surface-variant">
-              Đang tải danh sách điểm đến từ Google Sheet...
+          <div id="destinations-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <div
+              class="col-span-full bg-surface border border-outline-variant rounded-xl p-gutter-xl text-body-md text-on-surface-variant">
+              Đang tải danh sách điểm đến ...
             </div>
           </div>
         </div>
@@ -83,4 +97,5 @@
   <script src="../src/layout.js"></script>
   <script src="../src/gioi-thieu.js"></script>
 </body>
+
 </html>
