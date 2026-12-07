@@ -29,9 +29,9 @@ function doPost(e) {
       return jsonResponse({ ok: true, orders: findOrders(sheet, data.phone, data.customerCode) });
     }
 
-    // Cột B -> O (14 cột), để trống cột A nếu sheet bắt đầu từ cột B
+    // Cột A: STT, cột B -> O: thông tin đơn
     const rowValues = [
-      '', // A
+      '', // A: STT (writeOrder điền)
       asText(data.customerCode || ''), // B: Mã khách hàng
       asText(data.customerName || ''), // C: Tên khách hàng
       asText(data.phone || ''), // D: Số điện thoại
@@ -48,10 +48,28 @@ function doPost(e) {
       asText(data.note || ''), // O: Ghi chú
     ];
 
-    sheet.appendRow(rowValues);
+    writeOrder(sheet, rowValues);
     return jsonResponse({ ok: true, customerCode: data.customerCode || '' });
   } catch (err) {
     return jsonResponse({ ok: false, error: err.message });
+  }
+}
+
+// Không dùng appendRow: nó ghi sau cả các hàng trống đã định dạng sẵn (đơn rơi xuống hàng 101).
+// Ghi ngay dưới đơn cuối cùng (theo cột B, C); STT cột A tính từ 1 ở hàng 2 (hàng 1 là tiêu đề).
+function writeOrder(sheet, values) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000); // hai khách đặt cùng lúc không được ghi đè nhau
+  try {
+    const cells = sheet.getRange(1, 2, sheet.getMaxRows(), 2).getDisplayValues();
+    let last = cells.length;
+    while (last > 0 && !cells[last - 1].join('').trim()) last--;
+    if (last === sheet.getMaxRows()) sheet.insertRowAfter(last);
+    values[0] = last;
+    sheet.getRange(last + 1, 1, 1, values.length).setValues([values]);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
   }
 }
 
