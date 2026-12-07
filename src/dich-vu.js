@@ -435,26 +435,23 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const lookupForm = document.getElementById('order-lookup-form');
-  const lookupInput = document.getElementById('order-lookup-input');
+  const lookupPhone = document.getElementById('order-lookup-phone');
+  const lookupCode = document.getElementById('order-lookup-code');
   const lookupResult = document.getElementById('order-lookup-result');
-  if (lookupForm && lookupInput && lookupResult) {
+  if (lookupForm && lookupPhone && lookupCode && lookupResult) {
     lookupForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const query = lookupInput.value.trim().toLowerCase();
-      if (!query) return;
+      const phone = lookupPhone.value.trim();
+      const code = lookupCode.value.trim();
+      if (!phone || !code) return;
 
       lookupResult.textContent = 'Đang tra cứu đơn hàng...';
       try {
-        const { fetchOrders, escapeHtml } = window.SheetAPI;
-        const orders = await fetchOrders(true);
-        const matches = orders.filter(
-          (o) =>
-            o.phone.toLowerCase().includes(query) ||
-            o.customerCode.toLowerCase().includes(query)
-        );
+        const { lookupOrder, escapeHtml } = window.SheetAPI;
+        const matches = await lookupOrder(phone, code);
 
         if (matches.length === 0) {
-          lookupResult.textContent = 'Không tìm thấy đơn hàng khớp với SĐT hoặc Mã khách hàng này.';
+          lookupResult.textContent = 'Không tìm thấy đơn hàng khớp với SĐT và Mã khách hàng này.';
           return;
         }
 

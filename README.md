@@ -70,7 +70,8 @@ Sau khi push, vào **Settings → Pages** trên GitHub, chọn **Source:** `Depl
 
 - Sheet nội dung (lịch trình, bảng giá, địa danh, điểm đến, lưu ý) được cấu hình **chỉ đọc (read-only)**.
 - Sheet đơn hàng chỉ đọc/ghi duy nhất tab **`Đơn hàng Website`** (`gid=0`), **không** đọc hoặc ghi tab Admin **`Tổng quan`**.
-- Để form Đặt Tour & Thanh Toán trên `templates/dich-vu.html` tự động ghi dòng mới vào tab `Đơn hàng Website`:
+- Sheet đơn hàng chứa thông tin khách: để quyền **Hạn chế**. Web chỉ ghi và tra cứu (cần đúng cả SĐT và mã khách hàng) qua Apps Script.
+- Để form Đặt Tour & Thanh Toán và ô Tra cứu trên `templates/dich-vu.html` hoạt động:
   1. Mở Google Sheet đơn hàng → **Tiện ích mở rộng (Extensions) → Apps Script**.
   2. Dán nội dung file [src/google-apps-script-orders.gs](src/google-apps-script-orders.gs) vào `Code.gs`.
   3. Chọn **Deploy → New deployment → Web app** (`Execute as: Me`, `Who has access: Anyone`).

@@ -11,11 +11,8 @@
     images: '1611129515',
   };
 
-  // Sheet 2: Đơn hàng Website (CHỈ đọc/ghi tab "Đơn hàng Website" gid=0; KHÔNG truy cập tab Admin "Tổng quan")
-  const ORDER_SHEET_ID = '1WqpYImFa3Ay_nZL_q6m4UnwwdKYmKH_rjgZ2xuhMoew';
-  const ORDER_WEBSITE_GID = '0';
-
-  // Dán URL Web App từ Google Apps Script (file src/google-apps-script-orders.gs) để bật ghi trực tiếp vào tab "Đơn hàng Website"
+  // Đơn hàng: sheet riêng (để Hạn chế), web KHÔNG đọc trực tiếp mà chỉ gọi qua Apps Script.
+  // Dán URL Web App từ Google Apps Script (file src/google-apps-script-orders.gs) để bật ghi và tra cứu đơn ở tab "Đơn hàng Website"
   const ORDER_WEBAPP_URL = '';
 
   const cache = new Map();
@@ -68,9 +65,9 @@
     });
   }
 
-  async function fetchSheetGid(sheetId, gid, { forceRefresh = false } = {}) {
+  async function fetchSheetGid(sheetId, gid) {
     const cacheKey = `${sheetId}:${gid}`;
-    if (!forceRefresh && cache.has(cacheKey)) {
+    if (cache.has(cacheKey)) {
       return cache.get(cacheKey);
     }
 
@@ -99,33 +96,32 @@
     return fetchSheetGid(SHEET_ID, gid);
   }
 
-  async function fetchOrders(forceRefresh = false) {
-    const table = await fetchSheetGid(ORDER_SHEET_ID, ORDER_WEBSITE_GID, { forceRefresh });
-    const rows = extractRows(table);
-    return rows
-      .filter((r) => {
-        const colB = (r[1] || '').trim();
-        const colC = (r[2] || '').trim();
-        if (!colB && !colC) return false;
-        if (/^Mã khách hàng$/i.test(colB)) return false;
-        return true;
-      })
-      .map((r) => ({
-        customerCode: r[1] || '',
-        customerName: r[2] || '',
-        phone: r[3] || '',
-        email: r[4] || '',
-        address: r[5] || '',
-        orderDate: r[6] || '',
-        product: r[7] || '',
-        quantity: r[8] || '',
-        unitPrice: r[9] || '',
-        totalAmount: r[10] || '',
-        paymentMethod: r[11] || '',
-        paymentStatus: r[12] || '',
-        orderStatus: r[13] || '',
-        note: r[14] || '',
-      }));
+  async function callOrderApp(payload) {
+    const response = await fetch(ORDER_WEBAPP_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Yêu cầu đơn hàng thất bại (HTTP ${response.status}).`);
+    }
+
+    const result = await response.json();
+    if (!result.ok) {
+      throw new Error(result.error || 'Lỗi xử lý đơn hàng.');
+    }
+    return result;
+  }
+
+  async function lookupOrder(phone, customerCode) {
+    if (!ORDER_WEBAPP_URL) throw new Error('MISSING_WEBAPP_URL');
+    const result = await callOrderApp({ action: 'lookup', phone, customerCode });
+    // bản script cũ không có lookup sẽ không trả orders -> báo lỗi thay vì "không tìm thấy"
+    if (!result.orders) throw new Error('Apps Script chưa cập nhật bản có tra cứu.');
+    return result.orders;
   }
 
   async function submitOrder(orderPayload) {
@@ -136,22 +132,7 @@
       };
     }
 
-    const response = await fetch(ORDER_WEBAPP_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8',
-      },
-      body: JSON.stringify(orderPayload),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Không thể ghi đơn hàng (HTTP ${response.status}).`);
-    }
-
-    const result = await response.json();
-    if (!result.ok) {
-      throw new Error(result.error || 'Lỗi ghi dữ liệu vào tab Đơn hàng Website.');
-    }
+    const result = await callOrderApp(orderPayload);
     return { syncedToSheet: true, result };
   }
 
@@ -217,11 +198,9 @@
     applyImages,
     SHEET_ID,
     GIDS,
-    ORDER_SHEET_ID,
-    ORDER_WEBSITE_GID,
     ORDER_WEBAPP_URL,
     fetchTab,
-    fetchOrders,
+    lookupOrder,
     submitOrder,
     extractRows,
     escapeHtml,
