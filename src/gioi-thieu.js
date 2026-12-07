@@ -1,19 +1,5 @@
-const DEST_IMAGE_RULES = [
-  [/Hồ Tà Đùng/i, 'hero_tadung_aerial.jpg'],
-  [/Khu du lịch Tà Đùng|Cầu kính/i, 'dest_glass_bridge.jpg'],
-  [/Bến thuyền/i, 'exp_sup_paddling.jpg'],
-  [/Topview|Chú Đông/i, 'exp_cloud_hunting.jpg'],
-  [/Vườn quốc gia/i, 'about_primeval_forest.jpg'],
-  [/Liêng Nung/i, 'dest_lieng_nung.jpg'],
-  [/Chợ phiên|M'Nông|S'tiêng|Bom Bo|Âm thanh/i, 'about_mnong_culture.jpg'],
-];
-
-function pickDestImage(name) {
-  for (const [pattern, file] of DEST_IMAGE_RULES) {
-    if (pattern.test(name)) return file;
-  }
-  return ''; // không có ảnh đúng địa điểm thì để trống
-}
+// Mỗi thẻ một ảnh riêng, tên theo số thứ tự thẻ (xem assets/images/DANH_SACH_ANH.md).
+const imageName = (prefix, no) => `${prefix}_${String(no).padStart(2, '0')}.jpg`;
 
 function renderLandmarks(rows) {
   const { escapeHtml } = window.SheetAPI;
@@ -24,7 +10,7 @@ function renderLandmarks(rows) {
       const name = r[1];
       const explanation = (r[2] || '').replace(/\[\d+\]/g, '').trim();
       const reason = (r[3] || '').trim();
-      const imgName = pickDestImage(name);
+      const imgName = imageName('landmark', idx + 1);
 
       const paragraphs = explanation
         .split('\n')
@@ -78,7 +64,7 @@ function renderDestinations(filterCluster) {
       (d) => `
       <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="destination-card h-full bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between">
         <div>
-          <img data-img="${pickDestImage(d.name)}" alt="${escapeHtml(d.name)}" class="w-full h-52 object-cover">
+          <img data-img="${imageName('dest', d.stt)}" alt="${escapeHtml(d.name)}" class="w-full h-52 object-cover">
           <div class="p-gutter-lg flex flex-col gap-gutter-sm">
             <span class="inline-block w-fit px-2.5 py-1 rounded-full bg-forest-tint text-secondary font-label text-label-sm">${escapeHtml(d.cluster)}</span>
             <h3 class="font-headline text-title-lg text-primary">${escapeHtml(d.name)}</h3>
