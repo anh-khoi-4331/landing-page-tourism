@@ -1,9 +1,7 @@
 const FALLBACK_HEADER_HTML = `<header class="bg-primary text-on-primary sticky top-0 z-50 border-b border-primary-container">
   <div class="max-w-7xl mx-auto px-4 sm:px-page-margin h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-gutter-lg">
     <a href="index.html" class="inline-flex items-center gap-2 sm:gap-gutter-sm min-w-0">
-      <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-secondary flex items-center justify-center text-sun-gold shrink-0">
-        <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">landscape</span>
-      </span>
+      <img src="../assets/images/logo-takbeartravel.jpg" alt="Logo TAKBEARTRAVEL" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-sun-gold shrink-0">
       <span class="font-headline text-title-md sm:text-title-lg text-on-primary tracking-tight truncate">TAKBEARTRAVEL</span>
     </a>
 
@@ -43,9 +41,7 @@ const FALLBACK_FOOTER_HTML = `<footer class="bg-primary text-on-primary border-t
   <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
     <div class="flex flex-col gap-gutter-md">
       <div class="inline-flex items-center gap-gutter-sm">
-        <span class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-sun-gold">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">landscape</span>
-        </span>
+        <img src="../assets/images/logo-takbeartravel.jpg" alt="Logo TAKBEARTRAVEL" class="w-10 h-10 rounded-full object-cover ring-2 ring-sun-gold shrink-0">
         <span class="font-headline text-title-lg text-on-primary">TAKBEARTRAVEL</span>
       </div>
       <p class="text-body-sm text-on-primary-container text-pretty max-w-sm">
