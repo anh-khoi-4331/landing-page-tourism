@@ -62,6 +62,7 @@ const FALLBACK_FOOTER_HTML = `<footer class="bg-primary text-on-primary border-t
         <a href="cam-nang.html" class="text-on-primary hover:text-sun-gold transition-colors">Cẩm nang du lịch</a>
         <a href="thu-vien.html" class="text-on-primary hover:text-sun-gold transition-colors">Thư viện ảnh</a>
         <a href="lien-he.html" class="text-on-primary hover:text-sun-gold transition-colors">Liên hệ &amp; Góp ý</a>
+        <a href="admin.html" class="text-sun-gold/80 hover:text-sun-gold transition-colors">Quản trị (Admin)</a>
       </div>
     </div>
 

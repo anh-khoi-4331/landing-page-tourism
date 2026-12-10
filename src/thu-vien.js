@@ -19,6 +19,7 @@ function openLightbox(src, caption) {
   const captionEl = document.getElementById('lightbox-caption');
   if (!modal || !img || !captionEl) return;
 
+  img.referrerPolicy = 'no-referrer';
   img.src = src;
   img.alt = caption;
   captionEl.textContent = caption;

@@ -172,25 +172,85 @@
     return linked.replace(/\n/g, '<br>');
   }
 
-  // Link chia sẻ Drive là trang xem file, không dùng làm src được -> đổi sang URL ảnh.
+  const IMAGE_ALIASES = {
+    'dest_02.jpg': 'dest_glass_bridge.jpg',
+    'dest_11.jpg': 'dest_lieng_nung.jpg',
+  };
+
+  function extractDriveId(link) {
+    return String(link || '').match(/drive\.google\.com\/(?:file\/d\/|(?:open|uc)\?(?:.*&)?id=)([\w-]+)/)?.[1] || '';
+  }
+
+  // Link chia sẻ Drive là trang xem file, không dùng làm src được -> đổi sang danh sách URL ảnh dự phòng.
+  function getImageCandidates(link) {
+    const id = extractDriveId(link);
+    if (id) {
+      return [
+        `https://lh3.googleusercontent.com/d/${id}=w1600`,
+        `https://drive.google.com/thumbnail?id=${id}&sz=w1600`,
+        `https://drive.google.com/uc?export=view&id=${id}`,
+      ];
+    }
+    return /^https?:\/\//i.test(link) ? [link] : [];
+  }
+
   function toImageUrl(link) {
-    const id = String(link || '').match(/drive\.google\.com\/(?:file\/d\/|(?:open|uc)\?(?:.*&)?id=)([\w-]+)/)?.[1];
-    if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
-    return /^https:\/\//.test(link) ? link : '';
+    return getImageCandidates(link)[0] || '';
+  }
+
+  function createPlaceholderDataUri(label) {
+    const safeLabel = String(label || 'TAKBEARTRAVEL')
+      .replace(/[<>&"']/g, '')
+      .slice(0, 48);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B4332"/><stop offset="100%" stop-color="#2D6A4F"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="400" cy="205" r="46" fill="#274E3D" stroke="#E9C46A" stroke-width="3"/><path d="M372 222l18-24 14 16 12-12 16 20H372z" fill="#E9C46A"/><text x="400" y="290" font-family="sans-serif" font-size="22" font-weight="600" fill="#FAF8F2" text-anchor="middle">${safeLabel}</text><text x="400" y="322" font-family="sans-serif" font-size="14" fill="#E9C46A" text-anchor="middle">Chưa có ảnh hoặc đang ngoại tuyến</text></svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  function applyImageWithFallback(img, candidates, fallbackLabel) {
+    img.referrerPolicy = 'no-referrer';
+    if (!candidates.length) {
+      if (!img.getAttribute('src')) {
+        img.src = createPlaceholderDataUri(fallbackLabel);
+      }
+      return;
+    }
+
+    let idx = 0;
+    const tryNext = () => {
+      if (idx < candidates.length) {
+        img.src = candidates[idx++];
+      } else {
+        img.onerror = null;
+        img.src = createPlaceholderDataUri(fallbackLabel);
+      }
+    };
+    img.onerror = tryNext;
+    tryNext();
   }
 
   // Gán src cho <img data-img="tên_file"> theo tab "THƯ MỤC ẢNH" (cột B: tên file, cột E: link).
   async function applyImages(root = document) {
     try {
       const rows = extractRows(await fetchTab(GIDS.images));
-      const urls = new Map(rows.map((r) => [r[1], toImageUrl(r[4])]));
+      const links = new Map(rows.map((r) => [String(r[1] || '').trim(), r[4]]));
       root.querySelectorAll('img[data-img]').forEach((img) => {
-        const url = urls.get(img.dataset.img);
-        if (url) img.src = url;
+        const key = img.dataset.img;
+        const rawLink = links.get(key) || links.get(IMAGE_ALIASES[key]) || '';
+        const candidates = getImageCandidates(rawLink);
+        applyImageWithFallback(img, candidates, img.alt || key);
       });
     } catch (err) {
       console.error('Không tải được danh sách ảnh:', err);
+      root.querySelectorAll('img[data-img]').forEach((img) => {
+        if (!img.getAttribute('src')) {
+          img.src = createPlaceholderDataUri(img.alt || img.dataset.img);
+        }
+      });
     }
+  }
+
+  function clearCache() {
+    cache.clear();
   }
 
   document.addEventListener('DOMContentLoaded', () => applyImages());
@@ -201,10 +261,15 @@
     GIDS,
     ORDER_WEBAPP_URL,
     fetchTab,
+    clearCache,
     lookupOrder,
     submitOrder,
     extractRows,
     escapeHtml,
     formatNoteHtml,
+    extractDriveId,
+    getImageCandidates,
+    toImageUrl,
+    applyImageWithFallback,
   };
 })();

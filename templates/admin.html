@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Điều Khiển Quản Trị — TAKBEARTRAVEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../src/tailwind-config.js?v=10"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=10">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=1">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased" data-page="admin">
+
+  <!-- Access Gate -->
+  <div id="admin-auth-gate" class="min-h-screen flex items-center justify-center px-4 py-12 bg-primary">
+    <div class="w-full max-w-md bg-surface rounded-2xl border border-outline-variant p-6 sm:p-8 shadow-xl flex flex-col gap-5">
+      <div class="flex items-center gap-3">
+        <span class="w-11 h-11 rounded-full bg-primary flex items-center justify-center text-sun-gold shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+        </span>
+        <div>
+          <p class="font-label text-label-sm text-secondary uppercase tracking-wider">TAKBEARTRAVEL</p>
+          <h1 class="font-headline text-headline-md text-primary">Quản Trị Hệ Thống</h1>
+        </div>
+      </div>
+
+      <p class="text-body-sm text-on-surface-variant">
+        Nhập mã truy cập quản trị viên để xem thống kê tour, kiểm tra kho ảnh và tra cứu đơn hàng.
+      </p>
+
+      <form id="admin-login-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-primary">Mã truy cập (PIN)</span>
+          <input
+            type="password"
+            id="admin-pin-input"
+            required
+            autocomplete="current-password"
+            placeholder="Nhập mã quản trị..."
+            class="w-full rounded-md border border-outline bg-surface px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-primary"
+          >
+        </label>
+        <p id="admin-auth-error" class="hidden text-body-sm text-error font-label">
+          Mã truy cập chưa đúng. Vui lòng thử lại.
+        </p>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-sun-gold transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+          <span>Mở Bảng Điều Khiển</span>
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-outline-variant flex items-center justify-between text-body-sm text-on-surface-variant">
+        <span>Mặc định: <code class="font-mono text-primary">takbear2026</code></span>
+        <a href="index.html" class="inline-flex items-center gap-1 text-secondary hover:text-primary font-label">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Trang chủ</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Admin Shell -->
+  <div id="admin-app" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- Sidebar -->
+    <aside class="w-full lg:w-64 bg-primary text-on-primary shrink-0 flex flex-col border-b lg:border-b-0 lg:border-r border-primary-container">
+      <div class="px-5 h-16 sm:h-20 flex items-center justify-between border-b border-primary-container">
+        <a href="index.html" class="inline-flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-full bg-secondary flex items-center justify-center text-sun-gold shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">landscape</span>
+          </span>
+          <div class="min-w-0">
+            <div class="font-headline text-title-md text-on-primary truncate">TAKBEAR</div>
+            <div class="font-label text-label-sm text-sun-gold">Admin Dashboard</div>
+          </div>
+        </a>
+        <button type="button" id="admin-mobile-toggle" aria-expanded="false" aria-label="Mở menu quản trị" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-container text-on-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <nav id="admin-sidebar-nav" aria-label="Điều hướng quản trị" class="hidden lg:flex flex-col flex-1 justify-between p-3 gap-2">
+        <div class="flex flex-col gap-1">
+          <button type="button" data-admin-tab="overview" class="admin-sidebar-link is-active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md font-label text-label-lg text-left transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Tổng quan &amp; Giá</span>
+          </button>
+          <button type="button" data-admin-tab="images" class="admin-sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md font-label text-label-lg text-on-primary hover:bg-primary-container text-left transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span>Kho ảnh (Drive)</span>
+          </button>
+          <button type="button" data-admin-tab="content" class="admin-sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md font-label text-label-lg text-on-primary hover:bg-primary-container text-left transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">travel_explore</span>
+            <span>Nội dung &amp; Điểm đến</span>
+          </button>
+          <button type="button" data-admin-tab="orders" class="admin-sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md font-label text-label-lg text-on-primary hover:bg-primary-container text-left transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span>Đơn hàng</span>
+          </button>
+        </div>
+
+        <div class="pt-3 border-t border-primary-container flex flex-col gap-1">
+          <a href="index.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md font-label text-label-md text-on-primary-container hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+            <span>Xem Website</span>
+          </a>
+          <button type="button" id="admin-logout-btn" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md font-label text-label-md text-sun-gold hover:bg-primary-container text-left transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span>Đăng xuất</span>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="bg-surface-container border-b border-outline-variant px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <h2 id="admin-page-title" class="font-headline text-title-lg sm:text-headline-md text-primary truncate">Tổng quan &amp; Bảng giá</h2>
+          <p id="admin-sync-status" class="text-body-sm text-on-surface-variant truncate">Đang kết nối Google Sheet...</p>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button type="button" id="admin-refresh-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-secondary transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span class="hidden sm:inline">Làm mới dữ liệu</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- KPI Cards -->
+        <section aria-label="Thống kê nhanh" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Điểm đến &amp; Địa danh</p>
+              <p id="kpi-destinations" class="font-headline text-headline-lg text-primary mt-1 tabular-nums">--</p>
+              <p id="kpi-landmarks-sub" class="text-body-sm text-secondary mt-0.5">Đang tải...</p>
+            </div>
+            <span class="w-12 h-12 rounded-xl bg-forest-tint text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">map</span>
+            </span>
+          </div>
+
+          <div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Gói Tour 3N2Đ</p>
+              <p id="kpi-tiers" class="font-headline text-headline-lg text-primary mt-1 tabular-nums">--</p>
+              <p id="kpi-price-sub" class="text-body-sm text-secondary mt-0.5">Đang tải...</p>
+            </div>
+            <span class="w-12 h-12 rounded-xl bg-sun-tint text-on-sun-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            </span>
+          </div>
+
+          <div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Kho ảnh Website</p>
+              <p id="kpi-images" class="font-headline text-headline-lg text-primary mt-1 tabular-nums">--</p>
+              <p id="kpi-images-sub" class="text-body-sm text-secondary mt-0.5">Đang tải...</p>
+            </div>
+            <span class="w-12 h-12 rounded-xl bg-forest-tint text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">collections</span>
+            </span>
+          </div>
+
+          <div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Mục Cẩm nang</p>
+              <p id="kpi-notes" class="font-headline text-headline-lg text-primary mt-1 tabular-nums">--</p>
+              <p id="kpi-notes-sub" class="text-body-sm text-secondary mt-0.5">Đang tải...</p>
+            </div>
+            <span class="w-12 h-12 rounded-xl bg-sun-tint text-on-sun-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- TAB 1: Overview & Pricing -->
+        <section id="tab-panel-overview" class="admin-tab-panel flex flex-col gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Pricing Tiers Table -->
+            <div class="lg:col-span-8 bg-surface-container border border-outline-variant rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-headline text-title-lg text-primary">Bảng Giá &amp; Biên Lợi Nhuận (Tour 3N2Đ)</h3>
+                  <p class="text-body-sm text-on-surface-variant">Đọc trực tiếp từ tab Lịch trình 3N2Đ trên Google Sheet.</p>
+                </div>
+                <a href="dich-vu.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-md text-secondary hover:text-primary">
+                  <span>Mở trang Dịch vụ</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-body-sm">
+                  <thead>
+                    <tr class="border-b border-outline text-label-sm font-label text-secondary uppercase">
+                      <th class="py-2.5 pr-3">Quy mô đoàn</th>
+                      <th class="py-2.5 px-3">Số khách</th>
+                      <th class="py-2.5 px-3">Giá vốn/khách</th>
+                      <th class="py-2.5 px-3">Biên LN</th>
+                      <th class="py-2.5 pl-3 text-right">Giá bán/khách</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-pricing-tbody" class="divide-y divide-outline-variant">
+                    <tr><td colspan="5" class="py-6 text-center text-on-surface-variant">Đang tải dữ liệu bảng giá...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Quick Links & Tools -->
+            <div class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+              <h3 class="font-headline text-title-lg text-primary">Liên Kết Quản Lý Nhanh</h3>
+              <div class="flex flex-col gap-2.5">
+                <a id="link-content-sheet" href="https://docs.google.com/spreadsheets/d/1PErbDs06Ix8IfUicKBRkcIVUFVK7AAjKcULbKUR8xyg/edit" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-surface border border-outline-variant hover:border-primary transition-colors">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary" aria-hidden="true">table_view</span>
+                    <div>
+                      <div class="font-label text-label-md text-primary">Google Sheet Nội Dung</div>
+                      <div class="text-body-sm text-on-surface-variant">Sửa tour, giá, điểm đến, ảnh</div>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">open_in_new</span>
+                </a>
+
+                <a href="https://docs.google.com/spreadsheets/d/1WqpYImFa3Ay_nZL_q6m4UnwwdKYmKH_rjgZ2xuhMoew/edit" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-surface border border-outline-variant hover:border-primary transition-colors">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-accent" aria-hidden="true">shopping_bag</span>
+                    <div>
+                      <div class="font-label text-label-md text-primary">Google Sheet Đơn Hàng</div>
+                      <div class="text-body-sm text-on-surface-variant">Duyệt thanh toán &amp; xác nhận đơn</div>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">open_in_new</span>
+                </a>
+
+                <a href="thu-vien.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-surface border border-outline-variant hover:border-primary transition-colors">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary" aria-hidden="true">photo_camera</span>
+                    <div>
+                      <div class="font-label text-label-md text-primary">Trang Thư Viện Ảnh</div>
+                      <div class="text-body-sm text-on-surface-variant">Xem giao diện khách hàng</div>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Bar Chart of Group Pricing -->
+          <div class="bg-surface-container border border-outline-variant rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+            <h3 class="font-headline text-title-lg text-primary">So Sánh Giá Bán Theo Quy Mô Đoàn</h3>
+            <div id="admin-pricing-chart" class="flex flex-col gap-3">
+              <p class="text-body-sm text-on-surface-variant">Đang tải biểu đồ...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Images Manager -->
+        <section id="tab-panel-images" class="admin-tab-panel hidden flex flex-col gap-5">
+          <div class="bg-surface-container border border-outline-variant rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-img-filter="all" class="admin-img-filter px-4 py-2 rounded-full bg-accent text-on-accent font-label text-label-md cursor-pointer">Tất cả</button>
+              <button type="button" data-img-filter="has-link" class="admin-img-filter px-4 py-2 rounded-full bg-surface text-on-surface-variant border border-outline-variant font-label text-label-md cursor-pointer">Đã có link</button>
+              <button type="button" data-img-filter="missing" class="admin-img-filter px-4 py-2 rounded-full bg-surface text-on-surface-variant border border-outline-variant font-label text-label-md cursor-pointer">Thiếu link</button>
+            </div>
+            <div class="w-full sm:w-72">
+              <input type="search" id="admin-img-search" placeholder="Tìm tên file hoặc trang..." class="w-full rounded-md border border-outline bg-surface px-3.5 py-2 text-body-sm focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+
+          <div id="admin-images-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="col-span-full py-8 text-center text-on-surface-variant">Đang tải danh sách ảnh...</div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Content Explorer -->
+        <section id="tab-panel-content" class="admin-tab-panel hidden flex flex-col gap-5">
+          <div class="bg-surface-container border border-outline-variant rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-content-type="destinations" class="admin-content-subtab px-4 py-2 rounded-full bg-accent text-on-accent font-label text-label-md cursor-pointer">Điểm đến</button>
+              <button type="button" data-content-type="landmarks" class="admin-content-subtab px-4 py-2 rounded-full bg-surface text-on-surface-variant border border-outline-variant font-label text-label-md cursor-pointer">Địa danh</button>
+              <button type="button" data-content-type="notes" class="admin-content-subtab px-4 py-2 rounded-full bg-surface text-on-surface-variant border border-outline-variant font-label text-label-md cursor-pointer">Cẩm nang</button>
+            </div>
+            <div class="w-full sm:w-72">
+              <input type="search" id="admin-content-search" placeholder="Lọc theo tên hoặc mô tả..." class="w-full rounded-md border border-outline bg-surface px-3.5 py-2 text-body-sm focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+
+          <div id="admin-content-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="col-span-full py-8 text-center text-on-surface-variant">Đang tải nội dung...</div>
+          </div>
+        </section>
+
+        <!-- TAB 4: Orders Lookup -->
+        <section id="tab-panel-orders" class="admin-tab-panel hidden flex flex-col gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-primary">Tra Cứu Nhanh Đơn Hàng</h3>
+                <p class="text-body-sm text-on-surface-variant mt-1">
+                  Kiểm tra trạng thái đơn trên sheet <strong class="font-label">Đơn hàng Website</strong> qua Apps Script.
+                </p>
+              </div>
+              <form id="admin-order-lookup-form" class="flex flex-col gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary">Số điện thoại khách</span>
+                  <input type="tel" id="admin-lookup-phone" required placeholder="0908 123 456" class="rounded-md border border-outline bg-surface px-3.5 py-2 text-body-md focus:border-primary focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-md text-primary">Mã khách hàng</span>
+                  <input type="text" id="admin-lookup-code" required placeholder="TB-123456" class="rounded-md border border-outline bg-surface px-3.5 py-2 text-body-md uppercase focus:border-primary focus:ring-primary">
+                </label>
+                <button type="submit" class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-sun-gold transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                  <span>Tra Cứu Đơn</span>
+                </button>
+              </form>
+              <div id="admin-lookup-result" class="text-body-sm"></div>
+            </div>
+
+            <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-headline text-title-lg text-primary">Lịch Sử Tra Cứu Gần Đây</h3>
+                  <p class="text-body-sm text-on-surface-variant">Lưu cục bộ trên trình duyệt của bạn.</p>
+                </div>
+                <button type="button" id="admin-clear-history" class="text-label-sm font-label text-error hover:underline cursor-pointer">Xóa lịch sử</button>
+              </div>
+              <div id="admin-order-history" class="flex flex-col gap-2.5">
+                <p class="text-body-sm text-on-surface-variant">Chưa có đơn hàng nào được tra cứu trong phiên này.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../src/sheets-api.js?v=10"></script>
+  <script src="../src/admin.js?v=1"></script>
+</body>
+</html>
+
