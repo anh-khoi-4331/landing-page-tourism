@@ -159,6 +159,10 @@ function renderScheduleHtml(title, subtitle, parsed) {
               <div>
                 <span class="font-label text-label-sm text-secondary uppercase">${escapeHtml(tier.label)} (${escapeHtml(tier.pax)} khách)</span>
                 <p class="font-mono text-headline-md text-primary mt-1">${escapeHtml(tier.sellingPrice || tier.costPerPax)}</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded bg-forest-tint text-secondary font-label text-label-sm">Đã bao gồm VAT</span>
+                <p class="text-body-sm text-on-surface-variant mt-2">
+                  <strong>Dịch vụ bao gồm:</strong> Xe 16 chỗ khứ hồi, lưu trú Homestay (2N), các bữa ăn đặc sản, du thuyền &amp; SUP, vé tham quan, HDV và bảo hiểm du lịch.
+                </p>
               </div>
               <p class="text-body-sm text-secondary border-t border-outline-variant pt-2">${escapeHtml(tier.note)}</p>
             </article>
@@ -211,27 +215,61 @@ function renderBookingSummary(tiers, pricing) {
 
   if (gbMetric) {
     cards.push(`
-      <div class="bg-surface border-2 border-accent rounded-xl p-gutter-lg flex items-center justify-between gap-gutter-md">
-        <div>
-          <span class="font-label text-label-sm text-secondary uppercase">Giá bán chuẩn (14 khách • Đã gồm VAT)</span>
-          <h3 class="font-headline text-title-lg text-primary">Tour Khám Phá Tà Đùng 3N2Đ</h3>
+      <div class="bg-surface border-2 border-accent rounded-xl p-gutter-lg flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm text-secondary uppercase">Giá bán chuẩn (14 khách • Đã bao gồm VAT)</span>
+            <h3 class="font-headline text-title-lg text-primary">Tour Khám Phá Tà Đùng 3N2Đ</h3>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-mono text-headline-md text-primary tabular-nums">${escapeHtml(gbMetric.value)}</span>
+            <p class="text-label-sm text-secondary font-label">Đã gồm VAT</p>
+          </div>
         </div>
-        <span class="font-mono text-headline-md text-primary tabular-nums">${escapeHtml(gbMetric.value)}</span>
+        <p class="text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant">
+          <strong>Bao gồm:</strong> Xe 16 chỗ khứ hồi TP.HCM – Tà Đùng, 2 đêm Homestay (2 khách/phòng), các bữa ăn theo lịch trình, du thuyền &amp; chèo SUP, vé tham quan, HDV bản địa &amp; bảo hiểm du lịch.
+        </p>
       </div>
     `);
   }
 
   for (const tier of tiers) {
     cards.push(`
-      <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex items-center justify-between gap-gutter-md">
-        <div>
-          <p class="font-label text-title-md text-primary">${escapeHtml(tier.label)} (${escapeHtml(tier.pax)} khách)</p>
-          <p class="text-body-sm text-on-surface-variant">${escapeHtml(tier.note)}</p>
+      <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <p class="font-label text-title-md text-primary">${escapeHtml(tier.label)} (${escapeHtml(tier.pax)} khách)</p>
+            <p class="text-body-sm text-on-surface-variant">${escapeHtml(tier.note)}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-mono text-title-lg text-secondary tabular-nums">${escapeHtml(tier.sellingPrice || tier.costPerPax)}</span>
+            <p class="text-label-sm text-secondary font-label">Đã gồm VAT</p>
+          </div>
         </div>
-        <span class="font-mono text-title-lg text-secondary tabular-nums shrink-0">${escapeHtml(tier.sellingPrice || tier.costPerPax)}</span>
+        <p class="text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/70">
+          <strong>Bao gồm:</strong> Xe 16 chỗ khứ hồi, lưu trú Homestay (2N), ăn uống theo chương trình, thuyền/SUP, vé tham quan, HDV &amp; bảo hiểm.
+        </p>
       </div>
     `);
   }
+
+  cards.push(`
+    <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div>
+          <p class="font-label text-title-md text-primary">Tour 2N1Đ TP.HCM – Tà Đùng</p>
+          <p class="text-body-sm text-on-surface-variant">Lịch trình ngắn ngày cuối tuần</p>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="font-mono text-title-lg text-secondary tabular-nums">2.450.000 đ</span>
+          <p class="text-label-sm text-secondary font-label">Đã gồm VAT</p>
+        </div>
+      </div>
+      <p class="text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant/70">
+        <strong>Bao gồm:</strong> Xe 16 chỗ khứ hồi, 1 đêm Homestay/Glamping, 3 bữa chính + 1 bữa sáng, thuyền tham quan hồ Tà Đùng, vé điểm đến, HDV &amp; bảo hiểm du lịch.
+      </p>
+    </div>
+  `);
 
   return cards.join('');
 }
@@ -442,16 +480,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (selectEl) {
       const gbMetric = parsedPricing.metrics.find((m) => /Giá bán/i.test(m.label));
       const gbNum = parseVndNumber(gbMetric?.value || '3878914');
-      const priceLabel = gbMetric?.value ? ` (${gbMetric.value}/khách)` : '';
+      const priceLabel = gbMetric?.value ? ` (${gbMetric.value}/khách • Đã gồm VAT)` : '';
       selectEl.innerHTML = `
         <option value="Tour Khám Phá 3N2Đ TP.HCM – Tà Đùng" data-price="${gbNum}">Tour Khám Phá 3N2Đ TP.HCM – Tà Đùng${priceLabel}</option>
         ${parsed3n2d.groupTiers
           .map((t) => {
             const pNum = parseVndNumber(t.sellingPrice || t.costPerPax);
-            return `<option value="Tour 3N2Đ — ${t.label}" data-price="${pNum}">Tour 3N2Đ — ${t.label} (${t.sellingPrice || t.costPerPax}/khách)</option>`;
+            return `<option value="Tour 3N2Đ — ${t.label}" data-price="${pNum}">Tour 3N2Đ — ${t.label} (${t.sellingPrice || t.costPerPax}/khách • Đã gồm VAT)</option>`;
           })
           .join('')}
-        <option value="Tour 2N1Đ TP.HCM – Tà Đùng" data-price="2450000">Tour 2N1Đ TP.HCM – Tà Đùng (2.450.000 đ/khách)</option>
+        <option value="Tour 2N1Đ TP.HCM – Tà Đùng" data-price="2450000">Tour 2N1Đ TP.HCM – Tà Đùng (2.450.000 đ/khách • Đã gồm VAT)</option>
       `;
       updateBookingPricePreview();
     }
