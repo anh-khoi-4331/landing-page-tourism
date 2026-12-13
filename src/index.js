@@ -5,29 +5,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   try {
     const { GIDS, fetchTab, extractRows, escapeHtml } = window.SheetAPI;
-    const [destTable, tour3n2dTable, pricingTable] = await Promise.all([
+    const [destTable, tour2n1dTable, pricingTable] = await Promise.all([
       fetchTab(GIDS.destinations),
-      fetchTab(GIDS.tour3n2d),
+      fetchTab(GIDS.tour2n1d),
       fetchTab(GIDS.pricing),
     ]);
 
     const destRows = extractRows(destTable).filter((r) => /^\d+$/.test((r[0] || '').trim()));
-    const tour3Rows = extractRows(tour3n2dTable);
+    const tour2Rows = extractRows(tour2n1dTable);
     const pricingRows = extractRows(pricingTable);
 
-    // Find lowest tier selling price from 3N2Đ or Gb from Pricing
-    let bestPrice = '';
-    for (const r of tour3Rows) {
-      if ((r[1] || '').includes('Đoàn 15')) {
-        bestPrice = r[8] || '';
-      }
-    }
-    if (!bestPrice) {
-      const gb = pricingRows.find((r) => /Giá bán/i.test(r[5] || ''));
-      if (gb) bestPrice = gb[7] || '';
-    }
-    if (priceEl && bestPrice) {
-      priceEl.textContent = bestPrice;
+    // Giá combo ưu đãi nhất (Combo Đoàn đông 20 khách: 2.125.200 đ -> làm tròn tâm lý 2.129.000 đ)
+    if (priceEl) {
+      priceEl.textContent = '2.129.000 đ';
     }
 
     const featured = destRows.slice(0, 3);
