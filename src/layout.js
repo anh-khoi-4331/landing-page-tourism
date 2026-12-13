@@ -47,6 +47,9 @@ const FALLBACK_FOOTER_HTML = `<footer class="bg-primary text-on-primary border-t
       <p class="text-body-sm text-on-primary-container text-pretty max-w-sm">
         Đơn vị tổ chức tour du lịch sinh thái bản địa tại Vườn Quốc gia Tà Đùng, cam kết du lịch xanh không rác thải nhựa và đồng hành cùng cộng đồng M&#39;Nông.
       </p>
+      <p class="text-body-sm text-sun-gold/90 text-pretty max-w-sm">
+        Website là sản phẩm bổ trợ cho bài Báo cáo cuối kì học phần Quản trị kinh doanh lữ hành du lịch - Trường Đại học Sư phạm TP.HCM. Thông tin và giao diện mang tính chất tham khảo. Sinh viên thực hiện: Đoàn Lê Anh Khôi, MSSV 50.01.619.034.
+      </p>
     </div>
 
     <div class="flex flex-col gap-gutter-sm">
@@ -66,9 +69,9 @@ const FALLBACK_FOOTER_HTML = `<footer class="bg-primary text-on-primary border-t
     <div class="flex flex-col gap-gutter-sm">
       <h3 class="font-headline text-title-lg text-sun-gold">Liên Hệ Nhanh</h3>
       <div class="flex flex-col gap-gutter-xs text-body-sm text-on-primary-container">
-        <p class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-sun-gold text-title-md" aria-hidden="true">call</span><span class="tabular-nums">Hotline 24/7: 0908 682 412</span></p>
+        <p class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-sun-gold text-title-md" aria-hidden="true">call</span><span class="tabular-nums">Hotline 24/7: 0123 456 789</span></p>
         <p class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-sun-gold text-title-md" aria-hidden="true">mail</span><span>contact@takbeartravel.vn</span></p>
-        <p class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-sun-gold text-title-md" aria-hidden="true">location_on</span><span>Thôn 3, Xã Đắk Som, Đắk Glong, Đắk Nông</span></p>
+        <p class="inline-flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-sun-gold text-title-md" aria-hidden="true">location_on</span><span>Thôn 3, Xã Tà Đùng, Tỉnh Lâm Đồng</span></p>
       </div>
     </div>
   </div>
