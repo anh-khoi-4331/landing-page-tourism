@@ -16,6 +16,9 @@
     landmarks: [],
     notes: [],
     tiers: [],
+    costItems: [],
+    costMetrics: [],
+    costTotals: { fc: '', vc: '' },
     imgFilter: 'all',
     imgSearch: '',
     contentType: 'destinations',
@@ -47,6 +50,37 @@
       }
     }
     return tiers;
+  }
+
+  function parsePricingBreakdown(rows) {
+    const costItems = [];
+    const costMetrics = [];
+    let totalFc = '';
+    let totalVc = '';
+
+    for (const row of rows) {
+      const [stt, costName, fc, vc, , colF, colG, colH] = row;
+      if (stt && costName) {
+        costItems.push({
+          stt: String(stt).trim(),
+          costName: String(costName).trim(),
+          fc: String(fc || '').trim(),
+          vc: String(vc || '').trim(),
+        });
+      } else if (!stt && !costName && (fc || vc)) {
+        totalFc = String(fc || '').trim();
+        totalVc = String(vc || '').trim();
+      }
+
+      if (colF && !/^CÁC THÔNG TIN KHÁC$/i.test(colF) && !/^Tên$/i.test(colF)) {
+        costMetrics.push({
+          label: String(colF).trim(),
+          value: String(colH || colG || '').trim(),
+        });
+      }
+    }
+
+    return { costItems, costMetrics, totalFc, totalVc };
   }
 
   function initAuthGate() {
@@ -189,6 +223,44 @@
       `;
       })
       .join('');
+
+    const totalsEl = document.getElementById('admin-cost-totals');
+    const metricsEl = document.getElementById('admin-cost-metrics');
+    const costTbody = document.getElementById('admin-cost-tbody');
+    if (totalsEl) {
+      totalsEl.textContent =
+        state.costTotals.fc || state.costTotals.vc
+          ? `Tổng FC: ${state.costTotals.fc || '0'} • VC/khách: ${state.costTotals.vc || '0'}`
+          : 'Chưa có tổng FC/VC';
+    }
+    if (metricsEl) {
+      metricsEl.innerHTML = state.costMetrics
+        .map(
+          (m) => `
+        <div class="bg-surface border border-outline-variant rounded-xl p-3.5 flex flex-col gap-1">
+          <span class="text-label-sm font-label text-on-surface-variant">${escapeHtml(m.label)}</span>
+          <span class="font-mono text-title-md text-primary tabular-nums">${escapeHtml(m.value)}</span>
+        </div>
+      `
+        )
+        .join('');
+    }
+    if (costTbody) {
+      costTbody.innerHTML = state.costItems.length
+        ? state.costItems
+            .map(
+              (c) => `
+            <tr class="hover:bg-surface/60">
+              <td class="py-2.5 pr-3 font-mono text-on-surface-variant">${escapeHtml(c.stt)}</td>
+              <td class="py-2.5 px-3 font-label text-primary">${escapeHtml(c.costName)}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-secondary tabular-nums">${escapeHtml(c.fc || '—')}</td>
+              <td class="py-2.5 pl-3 text-right font-mono text-primary tabular-nums">${escapeHtml(c.vc || '—')}</td>
+            </tr>
+          `
+            )
+            .join('')
+        : '<tr><td colspan="4" class="py-6 text-center text-on-surface-variant">Chưa có dữ liệu cấu trúc chi phí.</td></tr>';
+    }
   }
 
   function renderImagesTab() {
@@ -432,12 +504,13 @@
 
     try {
       const { GIDS, fetchTab, extractRows } = window.SheetAPI;
-      const [tImages, tDest, tLandmarks, tNotes, t3n2d] = await Promise.all([
+      const [tImages, tDest, tLandmarks, tNotes, t3n2d, tPricing] = await Promise.all([
         fetchTab(GIDS.images),
         fetchTab(GIDS.destinations),
         fetchTab(GIDS.landmarks),
         fetchTab(GIDS.notes),
         fetchTab(GIDS.tour3n2d),
+        fetchTab(GIDS.pricing),
       ]);
 
       state.images = extractRows(tImages)
@@ -480,6 +553,10 @@
         }));
 
       state.tiers = parseTour3N2DTiers(extractRows(t3n2d));
+      const parsedCost = parsePricingBreakdown(extractRows(tPricing));
+      state.costItems = parsedCost.costItems;
+      state.costMetrics = parsedCost.costMetrics;
+      state.costTotals = { fc: parsedCost.totalFc, vc: parsedCost.totalVc };
 
       renderKpis();
       renderOverview();

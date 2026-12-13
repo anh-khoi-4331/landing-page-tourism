@@ -254,6 +254,35 @@
               <p class="text-body-sm text-on-surface-variant">Đang tải biểu đồ...</p>
             </div>
           </div>
+
+          <!-- Internal Cost Structure (Admin Only) -->
+          <div class="bg-surface-container border border-outline-variant rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-headline text-title-lg text-primary">Cấu Trúc Chi Phí Nội Bộ (Chỉ hiển thị ở Admin)</h3>
+                <p class="text-body-sm text-on-surface-variant">Chi phí cố định (FC), chi phí biến đổi (VC) và các khoản vận hành không hiển thị cho khách hàng.</p>
+              </div>
+              <span id="admin-cost-totals" class="font-mono text-label-md text-secondary bg-forest-tint px-3 py-1 rounded-full">Đang tải...</span>
+            </div>
+
+            <div id="admin-cost-metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-body-sm">
+                <thead>
+                  <tr class="border-b border-outline text-label-sm font-label text-secondary uppercase">
+                    <th class="py-2.5 pr-3">STT</th>
+                    <th class="py-2.5 px-3">Hạng mục chi phí</th>
+                    <th class="py-2.5 px-3 text-right">Chi phí cố định (FC)</th>
+                    <th class="py-2.5 pl-3 text-right">Chi phí biến đổi (VC)</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-cost-tbody" class="divide-y divide-outline-variant">
+                  <tr><td colspan="4" class="py-6 text-center text-on-surface-variant">Đang tải cấu trúc chi phí...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
         <!-- TAB 2: Images Manager -->

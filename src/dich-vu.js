@@ -125,9 +125,7 @@ function renderScheduleHtml(title, subtitle, parsed) {
 
     for (const item of items) {
       const priceBadges = [];
-      if (item.fc) priceBadges.push(`<span class="px-2 py-0.5 rounded bg-sun-tint text-on-sun-tint font-mono text-label-sm">FC: ${escapeHtml(item.fc)}</span>`);
-      if (item.vc) priceBadges.push(`<span class="px-2 py-0.5 rounded bg-forest-tint text-primary font-mono text-label-sm">VC: ${escapeHtml(item.vc)}</span>`);
-      if (item.transport) priceBadges.push(`<span class="px-2 py-0.5 rounded bg-surface text-on-surface-variant border border-outline-variant text-label-sm">${escapeHtml(item.transport)}</span>`);
+      if (item.transport) priceBadges.push(`<span class="px-2 py-0.5 rounded bg-forest-tint text-primary border border-outline-variant text-label-sm">${escapeHtml(item.transport)}</span>`);
 
       const noteHtml = formatNoteHtml(item.note);
 
@@ -139,33 +137,12 @@ function renderScheduleHtml(title, subtitle, parsed) {
           </div>
           ${item.location ? `<p class="font-label text-title-md text-primary">${escapeHtml(item.location)}</p>` : ''}
           ${item.activity ? `<p class="text-body-md text-on-surface-variant whitespace-pre-line">${escapeHtml(item.activity)}</p>` : ''}
-          ${item.costName ? `<p class="text-body-sm text-secondary">Hạng mục: ${escapeHtml(item.costName.replace(/\n/g, ' • '))}</p>` : ''}
           ${noteHtml ? `<p class="text-body-sm text-on-surface-variant pt-1 border-t border-outline-variant/60">${noteHtml}</p>` : ''}
         </li>
       `;
     }
 
     html += `</ol></div>`;
-  }
-
-  if (parsed.otherCosts.length > 0) {
-    html += `
-      <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
-        <h4 class="font-headline text-title-lg text-primary">Chi phí vận hành &amp; Dịch vụ đi kèm</h4>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
-          ${parsed.otherCosts.map((c) => `
-            <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-1">
-              <p class="font-label text-label-md text-primary">${escapeHtml(c.costName || c.activity)}</p>
-              ${c.activity && c.costName ? `<p class="text-body-sm text-on-surface-variant">${escapeHtml(c.activity)}</p>` : ''}
-              <div class="flex flex-wrap gap-2 pt-1">
-                ${c.fc ? `<span class="font-mono text-label-sm text-secondary">FC: ${escapeHtml(c.fc)}</span>` : ''}
-                ${c.vc ? `<span class="font-mono text-label-sm text-primary">VC: ${escapeHtml(c.vc)}</span>` : ''}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `;
   }
 
   html += `</div>`;
@@ -175,7 +152,6 @@ function renderScheduleHtml(title, subtitle, parsed) {
       <div class="bg-surface-container border border-outline-variant rounded-2xl p-gutter-xl flex flex-col gap-gutter-md">
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
           <h3 class="font-headline text-headline-md text-primary">Bảng Giá Ước Tính Theo Quy Mô Đoàn (3N2Đ)</h3>
-          ${parsed.totals.fc ? `<span class="font-mono text-body-sm text-secondary">Tổng FC: ${escapeHtml(parsed.totals.fc)} • VC/khách: ${escapeHtml(parsed.totals.vc)}</span>` : ''}
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
           ${parsed.groupTiers.map((tier) => `
@@ -183,7 +159,6 @@ function renderScheduleHtml(title, subtitle, parsed) {
               <div>
                 <span class="font-label text-label-sm text-secondary uppercase">${escapeHtml(tier.label)} (${escapeHtml(tier.pax)} khách)</span>
                 <p class="font-mono text-headline-md text-primary mt-1">${escapeHtml(tier.sellingPrice || tier.costPerPax)}</p>
-                <p class="text-body-sm text-on-surface-variant mt-1">Giá thành: ${escapeHtml(tier.costPerPax)} • Biên LN: ${escapeHtml(tier.margin)}</p>
               </div>
               <p class="text-body-sm text-secondary border-t border-outline-variant pt-2">${escapeHtml(tier.note)}</p>
             </article>
